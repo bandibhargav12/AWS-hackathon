@@ -1,0 +1,167 @@
+/* =========================================
+   JansAarthi Premium Glass-UI Design System
+   Inspired by Apple & Modern SaaS
+   ========================================= */
+
+:root {
+    /* Glassmorphism 2.0 Tokens */
+    --posh-blur: blur(25px);
+    --glass-bg-posh: rgba(255, 255, 255, 0.4);
+    --glass-border-posh: rgba(255, 255, 255, 0.5);
+
+    /* 8px Precision Grid System */
+    --grid-unit: 8px;
+    --space-1: calc(var(--grid-unit) * 1);
+    /* 8px */
+    --space-2: calc(var(--grid-unit) * 2);
+    /* 16px */
+    --space-3: calc(var(--grid-unit) * 3);
+    /* 24px */
+    --space-4: calc(var(--grid-unit) * 4);
+    /* 32px */
+    --space-6: calc(var(--grid-unit) * 6);
+    /* 48px */
+    --space-8: calc(var(--grid-unit) * 8);
+    /* 64px */
+
+    /* Premium Typography */
+    --font-posh: 'Inter', system-ui, -apple-system, sans-serif;
+    --text-shadow-soft: 0 2px 4px rgba(0, 0, 0, 0.05);
+    --glass-blur: blur(25px) saturate(180%);
+
+    /* Posh Shadow Palette - Multi-layered for high-end depth */
+    --shadow-posh-soft: 0 4px 6px -1px rgba(0, 0, 0, 0.05),
+        0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-posh-deep: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04),
+        0 0 0 1px rgba(0, 0, 0, 0.02);
+    --shadow-posh-glow: 0 10px 40px -10px rgba(99, 102, 241, 0.4);
+
+    --accent-saffron: linear-gradient(135deg, #FF9933 0%, #FFB366 100%);
+    --accent-cobalt: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --accent-emerald: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+
+    --card-radius: 28px;
+}
+
+/* Glass Card Base (Master Edition) */
+.glass-card {
+    background: var(--glass-bg-posh);
+    backdrop-filter: var(--posh-blur);
+    -webkit-backdrop-filter: var(--posh-blur);
+    border: 1px solid var(--glass-border-posh);
+    border-radius: var(--radius-xl);
+    padding: var(--space-4);
+    box-shadow: var(--shadow-posh-soft);
+    transition: var(--transition-bounce);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.4), transparent);
+    opacity: 0.5;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px) scale(1.01);
+    box-shadow: var(--shadow-posh-deep);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Premium Gradient Badges */
+.badge-premium {
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.badge-saffron {
+    background: var(--accent-saffron);
+}
+
+.badge-cobalt {
+    background: var(--accent-cobalt);
+}
+
+.badge-emerald {
+    background: var(--accent-emerald);
+}
+
+/* Animation Classes - Master Timing */
+.animate-entrance {
+    animation: poshSlideUpFade 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+    opacity: 0;
+}
+
+@keyframes poshSlideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.98);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* Hover Glow Effects */
+.hover-glow:hover {
+    filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.5));
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Staggered Entrance */
+.stagger-1 {
+    animation-delay: 0.1s;
+}
+
+.stagger-2 {
+    animation-delay: 0.2s;
+}
+
+.stagger-3 {
+    animation-delay: 0.3s;
+}
+
+.stagger-4 {
+    animation-delay: 0.4s;
+}
+
+/* Dashboard Content Refresh */
+.dashboard-content-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    padding: 24px;
+}

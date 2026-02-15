@@ -1,0 +1,250 @@
+{
+    "tables": [
+        {
+            "TableName": "jansaarthi-users",
+            "KeySchema": [
+                {
+                    "AttributeName": "userId",
+                    "KeyType": "HASH"
+                }
+            ],
+            "AttributeDefinitions": [
+                {
+                    "AttributeName": "userId",
+                    "AttributeType": "S"
+                },
+                {
+                    "AttributeName": "email",
+                    "AttributeType": "S"
+                },
+                {
+                    "AttributeName": "phone",
+                    "AttributeType": "S"
+                }
+            ],
+            "GlobalSecondaryIndexes": [
+                {
+                    "IndexName": "email-index",
+                    "KeySchema": [
+                        {
+                            "AttributeName": "email",
+                            "KeyType": "HASH"
+                        }
+                    ],
+                    "Projection": {
+                        "ProjectionType": "ALL"
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 5,
+                        "WriteCapacityUnits": 5
+                    }
+                },
+                {
+                    "IndexName": "phone-index",
+                    "KeySchema": [
+                        {
+                            "AttributeName": "phone",
+                            "KeyType": "HASH"
+                        }
+                    ],
+                    "Projection": {
+                        "ProjectionType": "ALL"
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 5,
+                        "WriteCapacityUnits": 5
+                    }
+                }
+            ],
+            "ProvisionedThroughput": {
+                "ReadCapacityUnits": 5,
+                "WriteCapacityUnits": 5
+            },
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "JansAarthi"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "Development"
+                }
+            ]
+        },
+        {
+            "TableName": "jansaarthi-schemes",
+            "KeySchema": [
+                {
+                    "AttributeName": "schemeId",
+                    "KeyType": "HASH"
+                }
+            ],
+            "AttributeDefinitions": [
+                {
+                    "AttributeName": "schemeId",
+                    "AttributeType": "S"
+                },
+                {
+                    "AttributeName": "category",
+                    "AttributeType": "S"
+                },
+                {
+                    "AttributeName": "state",
+                    "AttributeType": "S"
+                }
+            ],
+            "GlobalSecondaryIndexes": [
+                {
+                    "IndexName": "category-index",
+                    "KeySchema": [
+                        {
+                            "AttributeName": "category",
+                            "KeyType": "HASH"
+                        }
+                    ],
+                    "Projection": {
+                        "ProjectionType": "ALL"
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 5,
+                        "WriteCapacityUnits": 5
+                    }
+                },
+                {
+                    "IndexName": "state-index",
+                    "KeySchema": [
+                        {
+                            "AttributeName": "state",
+                            "KeyType": "HASH"
+                        }
+                    ],
+                    "Projection": {
+                        "ProjectionType": "ALL"
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 5,
+                        "WriteCapacityUnits": 5
+                    }
+                }
+            ],
+            "ProvisionedThroughput": {
+                "ReadCapacityUnits": 5,
+                "WriteCapacityUnits": 5
+            },
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "JansAarthi"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "Development"
+                }
+            ]
+        },
+        {
+            "TableName": "jansaarthi-applications",
+            "KeySchema": [
+                {
+                    "AttributeName": "applicationId",
+                    "KeyType": "HASH"
+                }
+            ],
+            "AttributeDefinitions": [
+                {
+                    "AttributeName": "applicationId",
+                    "AttributeType": "S"
+                },
+                {
+                    "AttributeName": "userId",
+                    "AttributeType": "S"
+                },
+                {
+                    "AttributeName": "status",
+                    "AttributeType": "S"
+                }
+            ],
+            "GlobalSecondaryIndexes": [
+                {
+                    "IndexName": "userId-index",
+                    "KeySchema": [
+                        {
+                            "AttributeName": "userId",
+                            "KeyType": "HASH"
+                        }
+                    ],
+                    "Projection": {
+                        "ProjectionType": "ALL"
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 5,
+                        "WriteCapacityUnits": 5
+                    }
+                },
+                {
+                    "IndexName": "status-index",
+                    "KeySchema": [
+                        {
+                            "AttributeName": "status",
+                            "KeyType": "HASH"
+                        }
+                    ],
+                    "Projection": {
+                        "ProjectionType": "ALL"
+                    },
+                    "ProvisionedThroughput": {
+                        "ReadCapacityUnits": 5,
+                        "WriteCapacityUnits": 5
+                    }
+                }
+            ],
+            "ProvisionedThroughput": {
+                "ReadCapacityUnits": 5,
+                "WriteCapacityUnits": 5
+            },
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "JansAarthi"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "Development"
+                }
+            ]
+        },
+        {
+            "TableName": "jansaarthi-translations-cache",
+            "KeySchema": [
+                {
+                    "AttributeName": "cacheKey",
+                    "KeyType": "HASH"
+                }
+            ],
+            "AttributeDefinitions": [
+                {
+                    "AttributeName": "cacheKey",
+                    "AttributeType": "S"
+                }
+            ],
+            "ProvisionedThroughput": {
+                "ReadCapacityUnits": 5,
+                "WriteCapacityUnits": 5
+            },
+            "TimeToLiveSpecification": {
+                "AttributeName": "ttl",
+                "Enabled": true
+            },
+            "Tags": [
+                {
+                    "Key": "Project",
+                    "Value": "JansAarthi"
+                },
+                {
+                    "Key": "Environment",
+                    "Value": "Development"
+                }
+            ]
+        }
+    ]
+}

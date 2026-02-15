@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Dropdown Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="farmer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="farmer-dashboard">
+    <nav class="navbar dashboard-nav">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpg" alt="Logo" class="logo-img">
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#" class="nav-link">Home</a></li>
+                <li class="nav-item dropdown-lang">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i> English <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <a href="#" data-lang="en" class="lang-option active">English</a>
+                        <a href="#" data-lang="hi" class="lang-option">हिन्दी (Hindi)</a>
+                        <a href="#" data-lang="te" class="lang-option">తెలుగు (Telugu)</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div style="padding: 2rem; text-align: center;">
+        <h1>Language Dropdown Test</h1>
+        <p>The language dropdown should be visible in the navbar above.</p>
+        <p>If you see it, click it to test the dropdown menu.</p>
+    </div>
+
+    <script src="translations.js"></script>
+</body>
+
+</html>

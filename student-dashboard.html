@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Student Dashboard - Access scholarships, government schemes, and entrance exam information">
+    <title>Student Dashboard - JansAarthi</title>
+    <link rel="stylesheet" href="styles.css?v=30">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="student.css">
+
+    <!-- New Feature Styles -->
+    <link rel="stylesheet" href="application-modal.css">
+    <link rel="stylesheet" href="realtime-matcher.css">
+    <link rel="stylesheet" href="geo-compare.css">
+    <link rel="stylesheet" href="glass-ui.css">
+    <link rel="stylesheet" href="master-visuals.css">
+
+    <!-- FORCE UI UPDATES -->
+    <style>
+        /* Premium XP Badge */
+        .xp-badge {
+            background: rgba(255, 153, 51, 0.1);
+            /* Subtle Saffron Tint */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 153, 51, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+            color: #d97706;
+            /* Darker saffron for text */
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .xp-badge:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 153, 51, 0.2);
+            background: rgba(255, 153, 51, 0.15);
+        }
+
+        .xp-badge i {
+            color: #fbbf24;
+            /* Gold Trophy */
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+            font-size: 1rem;
+        }
+
+        .xp-divider {
+            color: #cbd5e1;
+            font-weight: 400;
+            margin-left: 2px;
+        }
+
+        /* Centered Search Bar Fix */
+        .materials-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0 auto 3rem auto !important;
+            padding: 1rem 1.5rem;
+            background: white;
+            border-radius: 99px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            flex-wrap: wrap;
+            align-items: center;
+            max-width: 750px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+        }
+
+        .materials-controls::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30%;
+            right: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--saffron-primary, #ff9933), transparent);
+            opacity: 0.6;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .search-wrapper {
+            flex: 2;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #f97316;
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1.5rem 0.8rem 3rem;
+            border: 2px solid #f1f5f9;
+            border-radius: 99px;
+            font-size: 1rem;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            background: white;
+            border-color: #ff9933;
+            box-shadow: 0 0 0 4px rgba(255, 153, 51, 0.1);
+            outline: none;
+        }
+
+        .filter-select {
+            flex: 1;
+            min-width: 180px;
+            padding: 0.8rem 2.5rem 0.8rem 1.5rem;
+            border: 2px solid #f1f5f9;
+            border-radius: 99px;
+            font-size: 0.95rem;
+            background-color: #f8fafc;
+            color: #334155;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f97316' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.2rem center;
+        }
+
+        .filter-select:hover {
+            background-color: white;
+            border-color: #cbd5e1;
+        }
+
+        .filter-select:focus {
+            border-color: #ff9933;
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            .materials-controls {
+                border-radius: 20px;
+                padding: 1.5rem;
+                flex-direction: column;
+            }
+
+            .search-input,
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+    <script src="access-control.js?v=timestamp_fix"></script>
+</head>
+
+<body class="dashboard-body student-dashboard">
+    <!-- Navigation Bar -->
+    <nav class="navbar dashboard-nav">
+        <!-- Advanced Feature: Real-time Matcher Sidebar -->
+        <div class="realtime-sidebar" id="realtimeMatches"></div>
+        <div id="comparison-portal"></div>
+
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpg" alt="JansAarthi Logo" class="logo-img">
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="nav-home"><i
+                            class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="#scholarships" class="nav-link" data-i18n="nav-scholarships"><i
+                            class="fas fa-graduation-cap"></i>
+                        Scholarships</a></li>
+                <li class="nav-item"><a href="#schemes" class="nav-link" data-i18n="nav-schemes"><i
+                            class="fas fa-book"></i> Schemes</a></li>
+                <li class="nav-item"><a href="#tracker" class="nav-link" data-i18n="nav-exams"><i
+                            class="fas fa-file-alt"></i> Exams</a></li>
+                <li class="nav-item"><a href="#mock-tests" class="nav-link" data-i18n="nav-mock-tests"><i
+                            class="fas fa-vial"></i> Mock Tests</a>
+                </li>
+                <li class="nav-item"><a href="#internships" class="nav-link" data-i18n="nav-internships"><i
+                            class="fas fa-briefcase"></i>
+                        Internships</a></li>
+                <li class="nav-item dropdown-lang">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i> English <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <a href="#" data-lang="en" class="lang-option active">English</a>
+                        <a href="#" data-lang="hi" class="lang-option">हिन्दी (Hindi)</a>
+                        <a href="#" data-lang="te" class="lang-option">తెలుగు (Telugu)</a>
+                    </div>
+                </li>
+                <!-- GAMIFICATION BADGE -->
+                <!-- GAMIFICATION BADGE -->
+                <li class="nav-item" id="gamification-badge">
+                    <div class="xp-badge" onclick="if(window.openGamificationModal) window.openGamificationModal()">
+                        <i class="fas fa-trophy"></i>
+                        <span id="navUserLevel">Lvl 1</span>
+                        <span id="navUserXP" class="xp-divider">| 0 XP</span>
+                    </div>
+                </li>
+
+                <li class="nav-item dropdown nav-profile-right">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        <span class="user-avatar student-bg">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <span id="userName" data-i18n="nav-my-account">My Account</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" data-i18n="nav-profile">My Profile</a></li>
+                        <li><a href="#saved" data-i18n="nav-saved">Saved Items</a></li>
+                        <li><a href="#settings" data-i18n="nav-settings">Settings</a></li>
+                        <li><a href="#" onclick="logout(); return false;" data-i18n="nav-logout">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Hero Section -->
+    <section class="dashboard-hero animate-entrance stagger-1">
+        <div class="dashboard-hero-split dashboard-hero-image-left">
+            <!-- Left Side - Image -->
+            <div class="dashboard-hero-image">
+                <img src="student.png" alt="Student Success" class="hero-dashboard-img">
+            </div>
+
+            <!-- Right Side - Welcome Text -->
+            <div class="dashboard-hero-content">
+                <div class="hero-badge student-badge" data-i18n="hero-badge-student">
+                    <i class="fas fa-graduation-cap"></i>
+                    Student Dashboard
+                </div>
+                <h1 class="dashboard-hero-title">
+                    <span data-i18n="welcome-prefix">Welcome,</span> <span class="text-saffron" id="userNameHero"
+                        data-i18n="hero-user-name">Future Leader</span>!
+                </h1>
+                <p class="dashboard-hero-subtitle" data-i18n="hero-subtitle-student">
+                    Your personalized hub for scholarships, government education schemes, and entrance exam guidance.
+                </p>
+                <div class="dashboard-quick-stats">
+                    <div class="quick-stat">
+                        <div class="quick-stat-number">500+</div>
+                        <div class="quick-stat-label" data-i18n="nav-scholarships">Scholarships</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-number">150+</div>
+                        <div class="quick-stat-label" data-i18n="stat-govt-schemes">Govt Schemes</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-number">50+</div>
+                        <div class="quick-stat-label" data-i18n="stat-entrance-exams">Entrance Exams</div>
+                    </div>
+                </div>
+
+                <!-- User Profile Summary (Mirroring Farmer) -->
+                <div class="user-profile-summary" style="margin-top: 1.5rem;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.85rem;">
+                        <div>
+                            <span style="color: #64748b; font-weight: 600; display: block;"
+                                data-i18n="label-education">Education Level</span>
+                            <span id="userEducation" style="color: #0f172a; font-weight: 700;">Loading...</span>
+                        </div>
+                        <div>
+                            <span style="color: #64748b; font-weight: 600; display: block;"
+                                data-i18n="label-interests">Interests</span>
+                            <span id="userInterests" style="color: #0f172a; font-weight: 700;">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-hero-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-search"></i>
+                        <span data-i18n="btn-find-scholarships">Find Scholarships</span>
+                    </button>
+                    <button class="btn btn-outline" data-open-chat>
+                        <i class="fas fa-robot"></i>
+                        <span data-i18n="btn-ask-ai">Ask AI Assistant</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="openRecommendationsModal()"
+                        style="background: var(--student-primary-light); border-color: var(--student-primary-light);">
+                        <i class="fas fa-brain"></i>
+                        <span data-i18n="btn-ai-recs">AI Recommendations</span>
+                    </button>
+                </div>
+
+                <!-- Quick Feature Buttons -->
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; font-size: 0.9rem;">
+                    <button class="btn btn-mini" onclick="openOutcomesModal()"
+                        style="background: #3b82f6; border: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-chart-line"></i> <span data-i18n="btn-my-progress">My Progress</span>
+                    </button>
+                    <button class="btn btn-mini" onclick="openBookmarksModal()"
+                        style="background: #f59e0b; border: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-bookmark"></i> <span data-i18n="btn-bookmarks">Bookmarks</span>
+                    </button>
+                    <button class="btn btn-mini" onclick="openAnalyticsDashboard()"
+                        style="background: #8b5cf6; border: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-chart-bar"></i> <span data-i18n="btn-platform-stats">Platform Stats</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Removed Redundant Right Side Image -->
+        </div>
+    </section>
+
+    <!-- Quick Actions (Mirroring Farmer) -->
+    <section class="dashboard-section quick-actions-section">
+        <div class="container">
+            <div class="quick-actions-grid-premium">
+                <div class="quick-action-card-new">
+                    <div class="qa-icon-wrap student-color-bg">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4 data-i18n="qa-search-scholarships-title">Search Scholarships</h4>
+                    <p data-i18n="qa-search-scholarships-desc">Find matches for your profile</p>
+                    <button class="btn btn-outline btn-xs" data-i18n="btn-search-now">Search Now →</button>
+                </div>
+                <div class="quick-action-card-new">
+                    <div class="qa-icon-wrap student-color-bg">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h4 data-i18n="qa-app-status-title">Application Status</h4>
+                    <p data-i18n="qa-app-status-desc">Track your submitted forms</p>
+                    <button class="btn btn-outline btn-xs" data-i18n="btn-check-status">Check Status →</button>
+                </div>
+                <div class="quick-action-card-new">
+                    <div class="qa-icon-wrap student-color-bg">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h4 data-i18n="qa-practice-center-title">Practice Center</h4>
+                    <p data-i18n="qa-practice-center-desc">Daily quiz and mock tests</p>
+                    <button class="btn btn-outline btn-xs" data-i18n="btn-take-test">Take Test →</button>
+                </div>
+                <div class="quick-action-card-new">
+                    <div class="qa-icon-wrap student-color-bg">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h4 data-i18n="qa-skill-roadmap-title">Skill Roadmap</h4>
+                    <p data-i18n="qa-skill-roadmap-desc">Your learning certificate path</p>
+                    <button class="btn btn-outline btn-xs" data-i18n="btn-view-path">View Path →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personalized Recommendations -->
+    <section class="recommendations-section" id="recommendations">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title" data-i18n="section-recs-title">Recommended For You</h2>
+                <p class="section-subtitle" data-i18n="section-recs-subtitle">Based on your profile and interests</p>
+            </div>
+            <div class="recommendations-grid">
+                <div class="recommendation-card featured">
+                    <div class="recommendation-badge" data-i18n="badge-hot">Hot 🔥</div>
+                    <div class="recommendation-icon student-color">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <h3 class="recommendation-title" data-i18n="rec-nsp-title">National Scholarship Portal</h3>
+                    <p class="recommendation-desc" data-i18n="rec-nsp-desc">Apply for 100+ central government
+                        scholarships. Deadline: March 31, 2026</p>
+                    <div class="recommendation-meta">
+                        <span class="meta-tag" data-i18n="tag-merit">Merit-Based</span>
+                        <span class="meta-tag" data-i18n="tag-all-india">All India</span>
+                        <span class="meta-amount" data-i18n="amount-nsp">Up to ₹75,000</span>
+                    </div>
+                    <button class="btn btn-primary btn-small" data-i18n="btn-apply-now">Apply Now</button>
+                </div>
+                <div class="recommendation-card">
+                    <div class="recommendation-icon student-color">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                        </svg>
+                    </div>
+                    <h3 class="recommendation-title">Post Matric Scholarship</h3>
+                    <p class="recommendation-desc">State-level scholarship for students from SC/ST/OBC categories</p>
+                    <div class="recommendation-meta">
+                        <span class="meta-tag">Need-Based</span>
+                        <span class="meta-amount">₹20,000/year</span>
+                    </div>
+                    <button class="btn btn-outline btn-small">Learn More</button>
+                </div>
+                <div class="recommendation-card">
+                    <div class="recommendation-icon student-color">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 18 22 12 16 6"></polyline>
+                            <polyline points="8 6 2 12 8 18"></polyline>
+                        </svg>
+                    </div>
+                    <h3 class="recommendation-title">AICTE Pragati Scholarship</h3>
+                    <p class="recommendation-desc">For girl students pursuing technical education</p>
+                    <div class="recommendation-meta">
+                        <span class="meta-tag">Women</span>
+                        <span class="meta-amount">₹50,000/year</span>
+                    </div>
+                    <button class="btn btn-outline btn-small">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Government Education Schemes -->
+    <section class="schemes-section" id="schemes">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title" data-i18n="section-schemes-title">Government Education Schemes</h2>
+                <p class="section-subtitle" data-i18n="section-schemes-subtitle">Comprehensive list of schemes to
+                    support your education</p>
+            </div>
+            <div class="schemes-grid">
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level" data-i18n="scheme-central">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title" data-i18n="scheme-vidya-lakshmi-title">Pradhan Mantri Vidya Lakshmi
+                        Programme</h3>
+                    <p class="scheme-description" data-i18n="scheme-vidya-lakshmi-desc">Education loan scheme providing
+                        collateral-free loans for higher education with interest subsidy for economically weaker
+                        sections.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-benefits">Benefits:</span>
+                            <span class="detail-value" data-i18n="val-vidya-lakshmi-benefits">Loans up to ₹10
+                                Lakhs</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-eligibility">Eligibility:</span>
+                            <span class="detail-value" data-i18n="val-vidya-lakshmi-eligibility">Family income < ₹4.5
+                                    Lakhs</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-documents">Documents:</span>
+                            <span class="detail-value" data-i18n="val-vidya-lakshmi-docs">Income certificate, Admission
+                                letter, Aadhar</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small" data-i18n="btn-apply-online">Apply Online</button>
+                        <button class="btn btn-text" data-i18n="btn-view-details">View Details</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level" data-i18n="scheme-central">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title" data-i18n="scheme-yuva-title">PM YUVA Mentorship Scheme</h3>
+                    <p class="scheme-description" data-i18n="scheme-yuva-desc">Young, Upcoming and Versatile Authors
+                        (YUVA) mentorship programme to train young writers for creative writing.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-benefits">Benefits:</span>
+                            <span class="detail-value" data-i18n="val-yuva-benefits">₹50,000 Scholarship +
+                                Mentorship</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-eligibility">Eligibility:</span>
+                            <span class="detail-value" data-i18n="val-yuva-eligibility">Age 30 or below, Indian
+                                citizen</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-duration">Duration:</span>
+                            <span class="detail-value" data-i18n="val-yuva-duration">6 months mentorship program</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small" data-i18n="btn-apply-now">Apply Now</button>
+                        <button class="btn btn-text" data-i18n="btn-read-more">Read More</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon state">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="scheme-level" data-i18n="scheme-state">State Scheme</div>
+                    </div>
+                    <h3 class="scheme-title" data-i18n="scheme-merit-means-title">Merit-cum-Means Scholarship</h3>
+                    <p class="scheme-description" data-i18n="scheme-merit-means-desc">State government scholarship for
+                        meritorious students from economically weaker sections pursuing professional and technical
+                        courses.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-benefits">Benefits:</span>
+                            <span class="detail-value" data-i18n="val-merit-means-benefits">₹20,000 -
+                                ₹1,00,000/year</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-eligibility">Eligibility:</span>
+                            <span class="detail-value" data-i18n="val-merit-means-eligibility">80%+ marks, Income < ₹6
+                                    Lakhs</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label" data-i18n="label-courses">Courses:</span>
+                            <span class="detail-value" data-i18n="val-merit-means-courses">Engineering, Medical,
+                                Management</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small" data-i18n="btn-check-eligibility">Check
+                            Eligibility</button>
+                        <button class="btn btn-text" data-i18n="btn-more-info">More Info</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">Begum Hazrat Mahal National Scholarship</h3>
+                    <p class="scheme-description">For girl students from minority communities pursuing education from
+                        Class 9 to postgraduate level.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Benefits:</span>
+                            <span class="detail-value">₹5,000 - ₹12,000/year</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Eligibility:</span>
+                            <span class="detail-value">Girl students, Minority community</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Application:</span>
+                            <span class="detail-value">Online via NSP portal</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Apply</button>
+                        <button class="btn btn-text">Details</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">Central Sector Scheme of Scholarship</h3>
+                    <p class="scheme-description">For college and university students who have passed Class 12 from CBSE
+                        with marks between 80th to 100th percentile.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Benefits:</span>
+                            <span class="detail-value">₹10,000 - ₹20,000/year</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Eligibility:</span>
+                            <span class="detail-value">80th percentile+, Income < ₹8 Lakhs</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Renewal:</span>
+                            <span class="detail-value">Renewable annually based on performance</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Apply Online</button>
+                        <button class="btn btn-text">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">INSPIRE Scholarship Programme</h3>
+                    <p class="scheme-description">Innovation in Science Pursuit for Inspired Research - for students
+                        pursuing Bachelor/Master in Science.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Benefits:</span>
+                            <span class="detail-value">₹80,000/year + Summer training</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Eligibility:</span>
+                            <span class="detail-value">Top 1% in Class 12, Science stream</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">By:</span>
+                            <span class="detail-value">Department of Science & Technology</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Check Eligibility</button>
+                        <button class="btn btn-text">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarship Opportunities -->
+    <section class="scholarships-section" id="scholarships">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title" data-i18n="dashboard-scholarships">Scholarships & Grants</h2>
+                <p class="section-subtitle" data-i18n="section-scholarships-subtitle">Verified educational funding
+                    opportunities for your bright future</p>
+            </div>
+
+            <!-- Scholarship Categories -->
+            <div class="scholarship-categories">
+                <button class="category-tab active" data-category="all" data-i18n="tab-all-scholarships">All
+                    Scholarships</button>
+                <button class="category-tab" data-category="merit" data-i18n="tag-merit">Merit-Based</button>
+                <button class="category-tab" data-category="need" data-i18n="tag-need">Need-Based</button>
+                <button class="category-tab" data-category="minority" data-i18n="tag-minority">Minority</button>
+                <button class="category-tab" data-category="women" data-i18n="tag-women">Women</button>
+                <button class="category-tab" data-category="technical" data-i18n="tag-technical">Technical
+                    Education</button>
+            </div>
+
+            <div class="scholarships-list">
+                <div class="scholarship-item" data-category="merit">
+                    <div class="scholarship-header-row">
+                        <div class="scholarship-info">
+                            <div class="scholarship-tags">
+                                <span class="tag merit" data-i18n="tag-merit">Merit-Based</span>
+                                <span class="tag deadline" data-i18n="deadline-mar-31">Deadline: Mar 31</span>
+                            </div>
+                            <h3 class="scholarship-name" data-i18n="scheme-vidya-lakshmi-title">PM Vidya Lakshmi
+                                Education Loan Scheme</h3>
+                            <p class="scholarship-provider" data-i18n="provider-ministry-edu">
+                                <i class="fas fa-university"></i> Ministry of Education, Govt of India
+                            </p>
+                        </div>
+                        <div class="scholarship-amount">
+                            <div class="amount-value" data-i18n="amt-6-5l">₹6.5L</div>
+                            <div class="amount-period" data-i18n="label-subsidy-amt">Subsidy Amount</div>
+                        </div>
+                    </div>
+                    <p class="scholarship-brief" data-i18n="scholarship-vidya-lakshmi-brief">A first-of-its-kind portal
+                        for students seeking Education Loan. This portal has been developed under the guidance of
+                        Department of Financial Services.</p>
+                    <div class="scholarship-criteria">
+                        <div class="criteria-item">
+                            <strong data-i18n="label-eligibility">Eligibility</strong>
+                            <span data-i18n="val-scholarship-vidya-lakshmi-eligibility">Graduate/Post Graduate
+                                Students</span>
+                        </div>
+                        <div class="criteria-item">
+                            <strong data-i18n="label-level">Level</strong>
+                            <span data-i18n="val-higher-edu">Higher Education</span>
+                        </div>
+                    </div>
+                    <div class="scholarship-actions">
+                        <a href="https://www.vidyalakshmi.co.in/" target="_blank" class="btn btn-primary btn-small"
+                            data-i18n="btn-apply-govt-portal">Apply on Govt Portal <i
+                                class="fas fa-external-link-alt"></i></a>
+                        <button class="btn btn-outline btn-small" data-i18n="btn-save">Save</button>
+                    </div>
+                </div>
+
+                <!-- Scholarship 2: INSPIRE -->
+                <div class="scholarship-item" data-category="merit technical">
+                    <div class="scholarship-header-row">
+                        <div class="scholarship-info">
+                            <div class="scholarship-tags">
+                                <span class="tag technical" data-i18n="tag-technical">Science & Tech</span>
+                                <span class="tag merit" data-i18n="tag-merit">Merit</span>
+                                <span class="tag deadline" data-i18n="deadline-jan-31">Deadline: Jan 31</span>
+                            </div>
+                            <h3 class="scholarship-name" data-i18n="scholarship-inspire-title">INSPIRE Scholarship for
+                                Higher Education (SHE)</h3>
+                            <p class="scholarship-provider" data-i18n="provider-dst">
+                                <i class="fas fa-flask"></i> Department of Science & Technology
+                            </p>
+                        </div>
+                        <div class="scholarship-amount">
+                            <div class="amount-value" data-i18n="amt-80k">₹80,000</div>
+                            <div class="amount-period" data-i18n="label-per-annum">Per Annum</div>
+                        </div>
+                    </div>
+                    <p class="scholarship-brief" data-i18n="scholarship-inspire-brief">Innovation in Science Pursuit for
+                        Inspired Research (INSPIRE) is an innovative programme for attraction of talent to Science.</p>
+                    <div class="scholarship-criteria">
+                        <div class="criteria-item">
+                            <strong data-i18n="label-eligibility">Eligibility</strong>
+                            <span data-i18n="val-inspire-eligibility">Top 1% in Class 12th Board</span>
+                        </div>
+                        <div class="criteria-item">
+                            <strong data-i18n="label-benefit">Benefit</strong>
+                            <span data-i18n="val-inspire-benefits">₹60,000 cash + ₹20,000 mentoring</span>
+                        </div>
+                    </div>
+                    <div class="scholarship-actions">
+                        <a href="https://online-inspire.gov.in/" target="_blank" class="btn btn-primary btn-small"
+                            data-i18n="btn-apply-dst">Apply on DST Portal <i class="fas fa-external-link-alt"></i></a>
+                        <button class="btn btn-outline btn-small" data-i18n="btn-save">Save</button>
+                    </div>
+                </div>
+
+                <div class="scholarship-item">
+                    <div class="scholarship-header-row">
+                        <div class="scholarship-info">
+                            <div class="scholarship-tags">
+                                <span class="tag minority" data-i18n="tag-minority">Minority</span>
+                                <span class="tag need" data-i18n="tag-need">Need-Based</span>
+                                <span class="tag deadline" data-i18n="deadline-may-30">Deadline: May 30</span>
+                            </div>
+                            <h3 class="scholarship-name" data-i18n="scholarship-pre-matric-title">Pre-Matric Scholarship
+                                for Minorities</h3>
+                            <p class="scholarship-provider" data-i18n="provider-minority-affairs">By: Ministry of
+                                Minority Affairs</p>
+                        </div>
+                        <div class="scholarship-amount">
+                            <div class="amount-value" data-i18n="amt-3k">₹3,000</div>
+                            <div class="amount-period" data-i18n="label-per-year">per year</div>
+                        </div>
+                    </div>
+                    <p class="scholarship-brief" data-i18n="scholarship-pre-matric-brief">Support for minority community
+                        students studying in Classes 1 to 10.</p>
+                    <div class="scholarship-criteria">
+                        <div class="criteria-item">
+                            <strong data-i18n="label-eligibility-colon">Eligibility:</strong> <span
+                                data-i18n="val-pre-matric-eligibility">Minority community, Family income < ₹1
+                                    Lakh</span>
+                        </div>
+                        <div class="criteria-item">
+                            <strong data-i18n="label-level-colon">Level:</strong> <span data-i18n="val-class-1-10">Class
+                                1 to Class 10</span>
+                        </div>
+                    </div>
+                    <div class="scholarship-actions">
+                        <button class="btn btn-primary btn-small" data-i18n="btn-apply-now">Apply Now</button>
+                        <button class="btn btn-outline btn-small" data-i18n="btn-save">Save</button>
+                        <button class="btn btn-text btn-small" data-i18n="btn-details">Details</button>
+                    </div>
+                </div>
+
+                <div class="scholarship-item">
+                    <div class="scholarship-header-row">
+                        <div class="scholarship-info">
+                            <div class="scholarship-tags">
+                                <span class="tag merit" data-i18n="tag-merit">Merit-Based</span>
+                                <span class="tag deadline" data-i18n="deadline-jun-15">Deadline: Jun 15</span>
+                            </div>
+                            <h3 class="scholarship-name" data-i18n="scholarship-kvpy-title">Kishore Vaigyanik Protsahan
+                                Yojana (KVPY)</h3>
+                            <p class="scholarship-provider" data-i18n="provider-dst-short">By: Department of Science &
+                                Technology</p>
+                        </div>
+                        <div class="scholarship-amount">
+                            <div class="amount-value" data-i18n="amt-7k-mo">₹7,000/mo</div>
+                            <div class="amount-period" data-i18n="label-plus-grant">+ Annual Grant</div>
+                        </div>
+                    </div>
+                    <p class="scholarship-brief" data-i18n="scholarship-kvpy-brief">Fellowship program for students with
+                        talent and aptitude for research in Basic Sciences.</p>
+                    <div class="scholarship-criteria">
+                        <div class="criteria-item">
+                            <strong data-i18n="label-eligibility-colon">Eligibility:</strong> <span
+                                data-i18n="val-kvpy-eligibility">Science stream, Appeared in aptitude test</span>
+                        </div>
+                        <div class="criteria-item">
+                            <strong data-i18n="label-level-colon">Level:</strong> <span data-i18n="val-kvpy-level">Class
+                                11, 12, 1st year UG</span>
+                        </div>
+                    </div>
+                    <div class="scholarship-actions">
+                        <button class="btn btn-primary btn-small" data-i18n="btn-register">Register</button>
+                        <button class="btn btn-outline btn-small" data-i18n="btn-save">Save</button>
+                        <button class="btn btn-text btn-small" data-i18n="btn-learn-more">Learn More</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="load-more-section">
+                <button class="btn btn-outline" data-i18n="btn-load-more-scholarships">Load More Scholarships</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entrance Exams Section -->
+    <section class="exams-section" id="exams">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title" data-i18n="section-exams-major-title">Major Entrance Exams</h2>
+                <p class="section-subtitle" data-i18n="section-exams-major-subtitle">Stay updated with exam schedules
+                    and preparation resources</p>
+            </div>
+
+            <div class="exams-grid">
+                <div class="exam-card">
+                    <div class="exam-header">
+                        <h3 class="exam-title" data-i18n="exam-cat-title">CAT</h3>
+                        <p class="exam-full-name" data-i18n="exam-cat-full">Common Admission Test</p>
+                    </div>
+                    <p class="exam-description" data-i18n="exam-cat-desc">Computer-based test for admission to
+                        management programmes in IIMs and other B-schools.</p>
+                    <div class="exam-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-label" data-i18n="label-registration">Registration</div>
+                            <div class="timeline-date" data-i18n="date-aug-2026">Aug 2026</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-label" data-i18n="label-exam-date">Exam Date</div>
+                            <div class="timeline-date" data-i18n="date-nov-2026">Nov 2026</div>
+                        </div>
+                    </div>
+                    <div class="exam-details-list">
+                        <div class="detail-small">
+                            <strong data-i18n="label-eligibility-colon">Eligibility:</strong> <span
+                                data-i18n="val-cat-eligibility">Bachelor's degree, 50%+</span>
+                        </div>
+                        <div class="detail-small">
+                            <strong data-i18n="label-sections-colon">Sections:</strong> <span
+                                data-i18n="val-cat-sections">VARC, DILR, QA</span>
+                        </div>
+                    </div>
+                    <div class="exam-actions">
+                        <button class="btn btn-primary btn-small" data-i18n="btn-prepare">Prepare</button>
+                        <button class="btn btn-outline btn-small" data-i18n="btn-pattern">Pattern</button>
+                        <button class="btn btn-text btn-small" data-i18n="btn-resources">Resources</button>
+                    </div>
+                </div>
+
+                <div class="exam-card">
+                    <div class="exam-icon-large">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                            <path d="M2 17l10 5 10-5"></path>
+                            <path d="M2 12l10 5 10-5"></path>
+                        </svg>
+                    </div>
+                    <h3 class="exam-title" data-i18n="exam-gate-title">GATE</h3>
+                    <p class="exam-full-name" data-i18n="exam-gate-full">Graduate Aptitude Test in Engineering</p>
+                    <p class="exam-description" data-i18n="exam-gate-desc-short">National level examination for
+                        admission to PG programs and PSU recruitment.</p>
+                    <div class="exam-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-label" data-i18n="label-registration">Registration</div>
+                            <div class="timeline-date" data-i18n="date-sep-2026">Sep 2026</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-label" data-i18n="label-exam-date">Exam Date</div>
+                            <div class="timeline-date" data-i18n="date-feb-2027">Feb 2027</div>
+                        </div>
+                    </div>
+                    <div class="exam-details-list">
+                        <div class="detail-small">
+                            <strong>Eligibility:</strong> Final year BE/B.Tech
+                        </div>
+                        <div class="detail-small">
+                            <strong>Papers:</strong> 29 different subjects
+                        </div>
+                    </div>
+                    <div class="exam-actions">
+                        <button class="btn btn-primary btn-small" data-i18n="btn-register">Register</button>
+                        <button class="btn btn-outline btn-small" data-i18n="btn-syllabus">Syllabus</button>
+                        <button class="btn btn-text btn-small" data-i18n="btn-study-plan">Study Plan</button>
+                    </div>
+                </div>
+
+                <div class="exam-card">
+                    <div class="exam-icon-large">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                    </div>
+                    <h3 class="exam-title" data-i18n="exam-clat-title">CLAT</h3>
+                    <p class="exam-full-name" data-i18n="exam-clat-full">Common Law Admission Test</p>
+                    <p class="exam-description" data-i18n="exam-clat-desc">National level entrance test for admissions
+                        to UG and PG law programmes.
+                    </p>
+                    <div class="exam-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-label" data-i18n="label-registration">Registration</div>
+                            <div class="timeline-date" data-i18n="date-jan-2026">Jan 2026</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-label" data-i18n="label-exam-date">Exam Date</div>
+                            <div class="timeline-date" data-i18n="date-may-2026">May 2026</div>
+                        </div>
+                    </div>
+                    <div class="exam-details-list">
+                        <div class="detail-small">
+                            <strong data-i18n="label-eligibility-colon">Eligibility:</strong> <span
+                                data-i18n="val-clat-eligibility">12th/Graduate (UG/PG)</span>
+                        </div>
+                        <div class="detail-small">
+                            <strong data-i18n="label-duration-colon">Duration:</strong> <span
+                                data-i18n="val-clat-duration">2 hours, 120 MCQs</span>
+                        </div>
+                    </div>
+                    <div class="exam-actions">
+                        <button class="btn btn-primary btn-small" data-i18n="btn-apply-now">Apply Now</button>
+                        <button class="btn btn-outline btn-small" data-i18n="btn-info">Info</button>
+                        <button class="btn btn-text btn-small" data-i18n="btn-mock-test">Mock Test</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Schedule Section -->
+    <section class="dashboard-section study-schedule-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-alt"></i> <span data-i18n="section-study-schedule-title">Your Study
+                        Schedule</span>
+                </h2>
+                <button class="btn btn-secondary btn-sm">
+                    <i class="fas fa-plus"></i> <span data-i18n="btn-add-task">Add Task</span>
+                </button>
+            </div>
+            <div class="study-schedule-grid">
+                <div class="schedule-card schedule-today">
+                    <div class="schedule-date" data-i18n="date-today">Today</div>
+                    <div class="schedule-tasks">
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task1">
+                                <label for="task1"></label>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-title" data-i18n="task-physics-electromagnetism">Physics -
+                                    Electromagnetism</div>
+                                <div class="task-time" data-i18n="time-2-4pm">2:00 PM - 4:00 PM</div>
+                            </div>
+                            <div class="task-priority high" data-i18n="priority-high">High</div>
+                        </div>
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task2">
+                                <label for="task2"></label>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-title" data-i18n="task-jee-practice">JEE Main Practice Test</div>
+                                <div class="task-time" data-i18n="time-4-30-6pm">4:30 PM - 6:00 PM</div>
+                            </div>
+                            <div class="task-priority medium" data-i18n="priority-medium">Medium</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="schedule-card">
+                    <div class="schedule-date" data-i18n="date-tomorrow">Tomorrow</div>
+                    <div class="schedule-tasks">
+                        <div class="task-item">
+                            <div class="task-checkbox">
+                                <input type="checkbox" id="task3">
+                                <label for="task3"></label>
+                            </div>
+                            <div class="task-details">
+                                <div class="task-title" data-i18n="task-chemistry-revision">Chemistry Revision - Organic
+                                </div>
+                                <div class="task-time" data-i18n="time-10-12am">10:00 AM - 12:00 PM</div>
+                            </div>
+                            <div class="task-priority high" data-i18n="priority-high">High</div>
+                        </div>
+                    </div>
+                    <div class="task-time" data-i18n="time-10-12am">10:00 AM - 12:00 PM</div>
+                </div>
+                <div class="task-priority high" data-i18n="priority-high">High</div>
+            </div>
+            <div class="task-item">
+                <div class="task-checkbox">
+                    <input type="checkbox" id="task4">
+                    <label for="task4"></label>
+                </div>
+                <div class="task-details">
+                    <div class="task-title" data-i18n="task-math-calculus">Mathematics - Calculus Problems
+                    </div>
+                    <div class="task-time" data-i18n="time-1-3pm">1:00 PM - 3:00 PM</div>
+                </div>
+                <div class="task-priority medium" data-i18n="priority-medium">Medium</div>
+            </div>
+        </div>
+        </div>
+
+        <div class="schedule-card">
+            <div class="schedule-date" data-i18n="date-this-week">This Week</div>
+            <div class="schedule-tasks">
+                <div class="task-item">
+                    <div class="task-checkbox">
+                        <input type="checkbox" id="task5">
+                        <label for="task5"></label>
+                    </div>
+                    <div class="task-details">
+                        <div class="task-title" data-i18n="task-full-mock">Full Length Mock Test</div>
+                        <div class="task-time" data-i18n="time-sat-9am">Saturday, 9:00 AM</div>
+                    </div>
+                    <div class="task-priority high" data-i18n="priority-high">High</div>
+                </div>
+                <div class="task-item">
+                    <div class="task-checkbox">
+                        <input type="checkbox" id="task6">
+                        <label for="task6"></label>
+                    </div>
+                    <div class="task-details">
+                        <div class="task-title" data-i18n="task-english-essay">English Essay Writing</div>
+                        <div class="task-time" data-i18n="time-fri-3pm">Friday, 3:00 PM</div>
+                    </div>
+                    <div class="task-priority low" data-i18n="priority-low">Low</div>
+                </div>
+            </div>
+        </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Entrance Exam Tracker -->
+    <section class="dashboard-section exam-tracker-section" id="tracker">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-bar"></i> <span data-i18n="section-exam-progress-title">Entrance Exam
+                        Progress</span>
+                </h2>
+            </div>
+            <div class="exam-cards-grid">
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <h3 data-i18n="track-jee-main-2026">JEE Main 2026</h3>
+                        <div class="exam-status in-progress" data-i18n="status-in-progress">In Progress</div>
+                    </div>
+                    <div class="exam-stats">
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="label-completion">Completion</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%;"></div>
+                            </div>
+                            <span class="stat-value">65%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="label-mock-tests-taken">Mock Tests Taken</span>
+                            <span class="stat-value">12 / 20</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="label-avg-score">Average Score</span>
+                            <span class="stat-value">235 / 300</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label" data-i18n="label-exam-date">Exam Date</span>
+                            <span class="stat-value" data-i18n="date-apr-3-2026">April 3, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;"
+                        data-i18n="btn-continue-prep">Continue Preparation</button>
+                </div>
+
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <h3>NEET 2026</h3>
+                        <div class="exam-status planning">Planning</div>
+                    </div>
+                    <div class="exam-stats">
+                        <div class="stat">
+                            <span class="stat-label">Completion</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 35%;"></div>
+                            </div>
+                            <span class="stat-value">35%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Mock Tests Taken</span>
+                            <span class="stat-value">5 / 15</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Target Score</span>
+                            <span class="stat-value">680+ / 720</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Exam Date</span>
+                            <span class="stat-value">May 5, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">View
+                        Materials</button>
+                </div>
+
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <h3>GATE 2026</h3>
+                        <div class="exam-status planning">Planning</div>
+                    </div>
+                    <div class="exam-stats">
+                        <div class="stat">
+                            <span class="stat-label">Completion</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 20%;"></div>
+                            </div>
+                            <span class="stat-value">20%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Mock Tests Taken</span>
+                            <span class="stat-value">2 / 10</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Target Score</span>
+                            <span class="stat-value">60+</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Exam Date</span>
+                            <span class="stat-value">Feb 1, 2026</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" style="width: 100%; margin-top: 1rem;">Register
+                        Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Materials Library -->
+    <section class="dashboard-section study-materials-section" id="materials">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-book"></i> <span data-i18n="section-study-materials-title">Curated Study
+                        Materials</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="section-study-materials-subtitle">Recommended notes, videos, and
+                    books for your exams</p>
+            </div>
+            <div class="materials-controls">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" data-i18n-placeholder="placeholder-search-materials"
+                        placeholder="Search materials...">
+                </div>
+                <select class="filter-select">
+                    <option data-i18n="opt-all-subjects">All Subjects</option>
+                    <option data-i18n="opt-physics">Physics</option>
+                    <option data-i18n="opt-chemistry">Chemistry</option>
+                    <option data-i18n="opt-mathematics">Mathematics</option>
+                    <option data-i18n="opt-biology">Biology</option>
+                    <option data-i18n="opt-english">English</option>
+                </select>
+            </div>
+            <div class="materials-grid">
+                <div class="material-card">
+                    <div class="material-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="material-info">
+                        <h4 data-i18n="material-physics-electromagnetism-notes">Physics Electromagnetism Notes</h4>
+                        <p data-i18n="material-physics-notes-desc">Complete notes with formulas and examples</p>
+                        <div class="material-meta">
+                            <span class="meta-item"><i class="fas fa-download"></i> <span data-i18n="size-2-3mb">2.3
+                                    MB</span></span>
+                            <span class="meta-item"><i class="fas fa-star"></i> 4.8/5</span>
+                            <span class="meta-item"><i class="fas fa-user"></i> <span data-i18n="prof-singh">Prof.
+                                    Singh</span></span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="btn-download">Download</button>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon"><i class="fas fa-video"></i></div>
+                    <div class="material-info">
+                        <h4 data-i18n="material-chemistry-organic-video">Chemistry Organic Reactions Video Series</h4>
+                        <p data-i18n="material-chemistry-video-desc">10 videos covering all major reactions</p>
+                        <div class="material-meta">
+                            <span class="meta-item"><i class="fas fa-play"></i> <span data-i18n="label-2-hours">2
+                                    hours</span></span>
+                            <span class="meta-item"><i class="fas fa-star"></i> 4.9/5</span>
+                            <span class="meta-item"><i class="fas fa-user"></i> <span data-i18n="dr-sharma">Dr.
+                                    Sharma</span></span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="btn-watch">Watch</button>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon"><i class="fas fa-calculator"></i></div>
+                    <div class="material-info">
+                        <h4 data-i18n="material-math-formula-handbook">Mathematics Formula Handbook</h4>
+                        <p data-i18n="material-math-handbook-desc">Quick reference for all formulas</p>
+                        <div class="material-meta">
+                            <span class="meta-item"><i class="fas fa-book-open"></i> <span data-i18n="label-85-pages">85
+                                    pages</span></span>
+                            <span class="meta-item"><i class="fas fa-star"></i> 4.7/5</span>
+                            <span class="meta-item"><i class="fas fa-user"></i> <span data-i18n="prof-kumar">Prof.
+                                    Kumar</span></span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" data-i18n="btn-view">View</button>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon"><i class="fas fa-microscope"></i></div>
+                    <div class="material-info">
+                        <h4>Biology Diagrams & Charts</h4>
+                        <p>Colored diagrams for better understanding</p>
+                        <div class="material-meta">
+                            <span class="meta-item"><i class="fas fa-image"></i> 120 images</span>
+                            <span class="meta-item"><i class="fas fa-star"></i> 4.6/5</span>
+                            <span class="meta-item"><i class="fas fa-user"></i> Dr. Gupta</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary">Download</button>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon"><i class="fas fa-pen-fancy"></i></div>
+                    <div class="material-info">
+                        <h4>English Essay Writing Guide</h4>
+                        <p>Tips, examples, and practice prompts</p>
+                        <div class="material-meta">
+                            <span class="meta-item"><i class="fas fa-file"></i> 45 pages</span>
+                            <span class="meta-item"><i class="fas fa-star"></i> 4.5/5</span>
+                            <span class="meta-item"><i class="fas fa-user"></i> Mrs. Singh</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary">Read</button>
+                </div>
+
+                <div class="material-card">
+                    <div class="material-icon"><i class="fas fa-dumbbell"></i></div>
+                    <div class="material-info">
+                        <h4>Physics Problem Solving Workshop</h4>
+                        <p>Interactive workshop with solutions</p>
+                        <div class="material-meta">
+                            <span class="meta-item"><i class="fas fa-users"></i> 500+ students</span>
+                            <span class="meta-item"><i class="fas fa-star"></i> 4.8/5</span>
+                            <span class="meta-item"><i class="fas fa-user"></i> Prof. Rao</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary">Join</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mock Tests Section -->
+    <section class="dashboard-section mock-tests-section" id="mock-tests">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-vial"></i> <span data-i18n="section-mock-tests-title">Mock Test Series</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="section-mock-tests-subtitle">Simulated exam environment to boost
+                    your confidence</p>
+            </div>
+            <div class="mock-tests-grid">
+                <div class="mock-test-item">
+                    <div class="test-info">
+                        <div class="test-title" data-i18n="test-jee-main-full-1">JEE Main Full Length Test - 1</div>
+                        <div class="test-details">
+                            <span class="badge" data-i18n="test-subjects-pcm">Physics + Chemistry + Maths</span>
+                            <span class="badge duration" data-i18n="label-3-hours">3 Hours</span>
+                        </div>
+                        <div class="test-stats">
+                            <span data-i18n="test-availability-30d"><i class="fas fa-clock"></i> Available for 30
+                                days</span>
+                            <span data-i18n="test-attempts-count"><i class="fas fa-users"></i> 1,234 students took
+                                this</span>
+                        </div>
+                    </div>
+                    <div class="test-actions">
+                        <div class="test-score"><span data-i18n="label-avg-score-colon">Avg Score:</span> 210/300</div>
+                        <button class="btn btn-primary" data-i18n="btn-start-test">Start Test</button>
+                    </div>
+                </div>
+
+                <div class="mock-test-item">
+                    <div class="test-info">
+                        <div class="test-title" data-i18n="test-neet-mock-2">NEET Full Syllabus Mock - 2</div>
+                        <div class="test-details">
+                            <span class="badge" data-i18n="test-subjects-pcb">Biology + Chemistry + Physics</span>
+                            <span class="badge duration" data-i18n="label-3-hours">3 Hours</span>
+                        </div>
+                        <div class="test-stats">
+                            <span data-i18n="test-availability-30d"><i class="fas fa-clock"></i> Available for 30
+                                days</span>
+                            <span data-i18n="test-attempts-count-neet"><i class="fas fa-users"></i> 856 students took
+                                this</span>
+                        </div>
+                    </div>
+                    <div class="test-actions">
+                        <div class="test-score"><span data-i18n="label-avg-score-colon">Avg Score:</span> 580/720</div>
+                        <button class="btn btn-primary" data-i18n="btn-start-test">Start Test</button>
+                    </div>
+                </div>
+
+                <div class="mock-test-item completed">
+                    <div class="test-info">
+                        <div class="test-title" data-i18n="test-physics-mechanics">Physics Chapter Test - Mechanics
+                        </div>
+                        <div class="test-details">
+                            <span class="badge" data-i18n="test-subject-physics">Physics Only</span>
+                            <span class="badge duration" data-i18n="label-1-5-hours">1.5 Hours</span>
+                        </div>
+                        <div class="test-stats">
+                            <span data-i18n="test-status-done-feb-1"><i class="fas fa-check-circle"></i> Completed on
+                                Feb 1</span>
+                            <span data-i18n="test-result-score"><i class="fas fa-award"></i> Your Score: 48/50</span>
+                        </div>
+                    </div>
+                    <div class="test-actions">
+                        <button class="btn btn-secondary" data-i18n="btn-view-results">View Results</button>
+                    </div>
+                </div>
+
+                <div class="mock-test-item">
+                    <div class="test-info">
+                        <div class="test-title" data-i18n="test-chemistry-thermodynamics">Chemistry Quick Quiz -
+                            Thermodynamics</div>
+                        <div class="test-details">
+                            <span class="badge" data-i18n="test-subject-chemistry">Chemistry Only</span>
+                            <span class="badge duration" data-i18n="label-45-min">45 Minutes</span>
+                        </div>
+                        <div class="test-stats">
+                            <span data-i18n="test-availability-15d"><i class="fas fa-clock"></i> Available for 15
+                                days</span>
+                            <span data-i18n="test-attempts-count-chem"><i class="fas fa-users"></i> 523 students took
+                                this</span>
+                        </div>
+                    </div>
+                    <div class="test-actions">
+                        <div class="test-score"><span data-i18n="label-avg-score-colon">Avg Score:</span> 38/50</div>
+                        <button class="btn btn-primary" data-i18n="btn-start-test">Start Test</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internship Opportunities -->
+    <section class="dashboard-section internship-section" id="internships">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-briefcase"></i> <span data-i18n="section-internships-title">Internship
+                        Opportunities</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="section-internships-subtitle">Gain real-world experience with top
+                    companies</p>
+            </div>
+            <div class="opportunities-grid">
+                <div class="opportunity-card">
+                    <div class="opp-header">
+                        <h3 data-i18n="intern-sw-dev">Software Development Internship</h3>
+                        <div class="opp-meta">
+                            <span class="company" data-i18n="company-google">Google India</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> <span
+                                    data-i18n="job-loc-bangalore">Bangalore</span></span>
+                        </div>
+                    </div>
+                    <div class="opp-details">
+                        <p class="description" data-i18n="intern-sw-dev-desc">Work on real-world projects with
+                            experienced engineers. 2-3 months internship.</p>
+                        <div class="details-row">
+                            <span data-i18n="date-mar-2026"><i class="fas fa-calendar"></i> Start: Mar 2026</span>
+                            <span data-i18n="intern-eligibility-2-3-year"><i class="fas fa-graduation-cap"></i> For
+                                2nd/3rd Year</span>
+                        </div>
+                        <div class="details-row">
+                            <span data-i18n="stipend-50k"><i class="fas fa-money-bill"></i> Stipend:
+                                ₹50,000/month</span>
+                            <span data-i18n="intern-positions-50"><i class="fas fa-users"></i> 50 positions</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" data-i18n="btn-apply-now">Apply Now</button>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opp-header">
+                        <h3 data-i18n="intern-ds">Data Science Internship</h3>
+                        <div class="opp-meta">
+                            <span class="company" data-i18n="company-microsoft">Microsoft</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> <span
+                                    data-i18n="job-loc-delhi">Delhi</span></span>
+                        </div>
+                    </div>
+                    <div class="opp-details">
+                        <p class="description" data-i18n="intern-ds-desc">Analyze data and build ML models for real
+                            products. 3 months internship.
+                        </p>
+                        <div class="details-row">
+                            <span data-i18n="date-apr-2026"><i class="fas fa-calendar"></i> Start: Apr 2026</span>
+                            <span data-i18n="intern-eligibility-2-3-year"><i class="fas fa-graduation-cap"></i> For
+                                2nd/3rd Year</span>
+                        </div>
+                        <div class="details-row">
+                            <span data-i18n="stipend-60k"><i class="fas fa-money-bill"></i> Stipend:
+                                ₹60,000/month</span>
+                            <span data-i18n="intern-positions-30"><i class="fas fa-users"></i> 30 positions</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" data-i18n="btn-apply-now">Apply Now</button>
+                </div>
+
+                <div class="opportunity-card">
+                    <div class="opp-header">
+                        <h3 data-i18n="intern-finance">Finance & Banking Internship</h3>
+                        <div class="opp-meta">
+                            <span class="company" data-i18n="company-gs">Goldman Sachs</span>
+                            <span class="location"><i class="fas fa-map-marker-alt"></i> <span
+                                    data-i18n="job-loc-mumbai">Mumbai</span></span>
+                        </div>
+                    </div>
+                    <div class="opp-details">
+                        <p class="description" data-i18n="intern-finance-desc">Learn financial analysis and trading
+                            strategies. 3 months internship.</p>
+                        <div class="details-row">
+                            <span data-i18n="date-mar-2026"><i class="fas fa-calendar"></i> Start: Mar 2026</span>
+                            <span data-i18n="intern-eligibility-final-year"><i class="fas fa-graduation-cap"></i> For
+                                Final Year</span>
+                        </div>
+                        <div class="details-row">
+                            <span data-i18n="stipend-75k"><i class="fas fa-money-bill"></i> Stipend:
+                                ₹75,000/month</span>
+                            <span data-i18n="intern-positions-20"><i class="fas fa-users"></i> 20 positions</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" data-i18n="btn-apply-now">Apply Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skill Development -->
+    <section class="dashboard-section skills-section" id="skills">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i> <span data-i18n="section-skill-dev-title">Skill Development
+                        Courses</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="section-skill-dev-subtitle">Enhance your resume with
+                    industry-recognized certifications</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-course">
+                    <div class="course-header">
+                        <h4 data-i18n="skill-python-mastery">Python Programming Mastery</h4>
+                        <div class="course-rating">
+                            <i class="fas fa-star"></i> 4.8 (<span data-i18n="review-count-1234">1,234 reviews</span>)
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <p class="course-desc" data-i18n="skill-python-desc">Complete Python guide from basics to
+                            advanced</p>
+                        <div class="course-stats">
+                            <span data-i18n="stat-videos-45"><i class="fas fa-video"></i> 45 videos</span>
+                            <span data-i18n="stat-students-5-2k"><i class="fas fa-users"></i> 5.2k students</span>
+                            <span data-i18n="stat-hours-20"><i class="fas fa-clock"></i> 20 hours</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" style="width: 100%;" data-i18n="btn-enroll">Enroll</button>
+                </div>
+
+                <div class="skill-course">
+                    <div class="course-header">
+                        <h4>Web Development Bootcamp</h4>
+                        <div class="course-rating">
+                            <i class="fas fa-star"></i> 4.9 (2,156 reviews)
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <p class="course-desc">HTML, CSS, JavaScript, React - Complete Stack</p>
+                        <div class="course-stats">
+                            <span><i class="fas fa-video"></i> 80 videos</span>
+                            <span><i class="fas fa-users"></i> 8.9k students</span>
+                            <span><i class="fas fa-clock"></i> 40 hours</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" style="width: 100%;">Enroll</button>
+                </div>
+
+                <div class="skill-course">
+                    <div class="course-header">
+                        <h4>Data Structures & Algorithms</h4>
+                        <div class="course-rating">
+                            <i class="fas fa-star"></i> 4.7 (892 reviews)
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <p class="course-desc">Master DSA for coding interviews</p>
+                        <div class="course-stats">
+                            <span><i class="fas fa-video"></i> 100 videos</span>
+                            <span><i class="fas fa-users"></i> 3.4k students</span>
+                            <span><i class="fas fa-clock"></i> 50 hours</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" style="width: 100%;">Enroll</button>
+                </div>
+
+                <div class="skill-course">
+                    <div class="course-header">
+                        <h4>Machine Learning Fundamentals</h4>
+                        <div class="course-rating">
+                            <i class="fas fa-star"></i> 4.6 (567 reviews)
+                        </div>
+                    </div>
+                    <div class="course-content">
+                        <p class="course-desc">AI/ML basics with Python and TensorFlow</p>
+                        <div class="course-stats">
+                            <span><i class="fas fa-video"></i> 60 videos</span>
+                            <span><i class="fas fa-users"></i> 2.1k students</span>
+                            <span><i class="fas fa-clock"></i> 30 hours</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-sm btn-primary" style="width: 100%;">Enroll</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Roadmap -->
+    <section class="dashboard-section roadmap-section" id="roadmap">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-route"></i> <span data-i18n="section-career-roadmap-title">Your Career
+                        Roadmap</span>
+                </h2>
+            </div>
+            <div class="roadmap-container">
+                <div class="roadmap-stage completed">
+                    <div class="stage-circle">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="stage-content">
+                        <h4 data-i18n="stage-foundation-title">Foundation Building (1st Year)</h4>
+                        <p data-i18n="stage-foundation-desc">Complete core subjects and build strong fundamentals</p>
+                        <div class="milestone-list">
+                            <div class="milestone done" data-i18n="milestone-basic-prog">✓ Basic Programming in C/C++
+                            </div>
+                            <div class="milestone done" data-i18n="milestone-dsa-basics">✓ Data Structures Basics</div>
+                            <div class="milestone done" data-i18n="milestone-physics-chem-concepts">✓ Physics &
+                                Chemistry Concepts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-stage in-progress">
+                    <div class="stage-circle">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="stage-content">
+                        <h4>Skill Enhancement (2nd Year)</h4>
+                        <p>Learn practical skills and start internships</p>
+                        <div class="milestone-list">
+                            <div class="milestone pending">→ Advanced DSA</div>
+                            <div class="milestone pending">→ Web Development</div>
+                            <div class="milestone pending">→ First Internship</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-stage pending">
+                    <div class="stage-circle">
+                        <span>3</span>
+                    </div>
+                    <div class="stage-content">
+                        <h4>Specialization (3rd Year)</h4>
+                        <p>Choose your career path and gain expertise</p>
+                        <div class="milestone-list">
+                            <div class="milestone future">→ Choose Specialization</div>
+                            <div class="milestone future">→ Build Projects</div>
+                            <div class="milestone future">→ Advanced Internship</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="roadmap-stage pending">
+                    <div class="stage-circle">
+                        <span>4</span>
+                    </div>
+                    <div class="stage-content">
+                        <h4>Career Launch (Final Year)</h4>
+                        <p>Get placed in your dream company</p>
+                        <div class="milestone-list">
+                            <div class="milestone future">→ Polish Portfolio</div>
+                            <div class="milestone future">→ Interview Prep</div>
+                            <div class="milestone future">→ Placement</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Analytics -->
+    <section class="dashboard-section analytics-section" id="analytics">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-pie"></i> <span data-i18n="section-analytics-title">Your Performance
+                        Analytics</span>
+                </h2>
+                <p class="section-subtitle" data-i18n="section-analytics-subtitle">Detailed insights into your academic
+                    journey</p>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="card-title" data-i18n="card-subject-performance-title">Subject-wise Performance</div>
+                    <div class="chart-placeholder">
+                        <div
+                            style="display: flex; gap: 2rem; align-items: flex-end; justify-content: center; height: 200px; padding: 1rem;">
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 120px; width: 30px; background: linear-gradient(180deg, #FF6B6B 0%, #FF6B6B 80%, #FFE5E5 80%); border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.9rem;"><span
+                                        data-i18n="label-physics">Physics</span><br>80%</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 140px; width: 30px; background: linear-gradient(180deg, #4ECDC4 0%, #4ECDC4 75%, #D9F0EE 75%); border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.9rem;"><span
+                                        data-i18n="label-chemistry">Chemistry</span><br>75%</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 160px; width: 30px; background: linear-gradient(180deg, #FFE66D 0%, #FFE66D 72%, #FFF9E6 72%); border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.9rem;"><span
+                                        data-i18n="label-maths">Maths</span><br>72%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="card-title" data-i18n="card-study-hours-title">Study Hours This Week</div>
+                    <div class="chart-placeholder">
+                        <div
+                            style="display: flex; gap: 1rem; align-items: flex-end; justify-content: center; height: 200px; padding: 1rem;">
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 80px; width: 25px; background: #3498db; border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.8rem;" data-i18n="day-mon-short">Mon</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 100px; width: 25px; background: #3498db; border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.8rem;" data-i18n="day-tue-short">Tue</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 140px; width: 25px; background: #3498db; border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.8rem;" data-i18n="day-wed-short">Wed</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 120px; width: 25px; background: #3498db; border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.8rem;" data-i18n="day-thu-short">Thu</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 160px; width: 25px; background: #3498db; border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.8rem;" data-i18n="day-fri-short">Fri</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 100px; width: 25px; background: #3498db; border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.8rem;" data-i18n="day-sat-short">Sat</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <div
+                                    style="height: 60px; width: 25px; background: #3498db; border-radius: 4px; margin-bottom: 0.5rem;">
+                                </div>
+                                <span style="font-size: 0.8rem;" data-i18n="day-sun-short">Sun</span>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem; font-weight: 500;"><span
+                                data-i18n="label-total-colon">Total:</span> <span data-i18n="val-42-5-hours">42.5 hours
+                                this week</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <div class="card-title" data-i18n="card-mock-trends-title">Mock Test Trends</div>
+                    <div style="padding: 1rem;">
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span data-i18n="label-test-1">Test 1</span>
+                                <span>185/300</span>
+                            </div>
+                            <div style="background: #f0f0f0; height: 10px; border-radius: 5px; overflow: hidden;">
+                                <div style="background: #e74c3c; height: 100%; width: 62%;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span data-i18n="label-test-2">Test 2</span>
+                                <span>205/300</span>
+                            </div>
+                            <div style="background: #f0f0f0; height: 10px; border-radius: 5px; overflow: hidden;">
+                                <div style="background: #f39c12; height: 100%; width: 68%;"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span data-i18n="label-test-3">Test 3</span>
+                                <span>235/300</span>
+                            </div>
+                            <div style="background: #f0f0f0; height: 10px; border-radius: 5px; overflow: hidden;">
+                                <div style="background: #27ae60; height: 100%; width: 78%;"></div>
+                            </div>
+                        </div>
+                        <p style="text-align: center; margin-top: 1rem; font-weight: 500; color: #27ae60;"
+                            data-i18n="label-improving">Improving! ↗️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interview Preparation -->
+    <section class="dashboard-section interview-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-microphone"></i> <span data-i18n="section-interview-prep-title">Interview
+                        Preparation</span>
+                </h2>
+            </div>
+            <div class="interview-grid">
+                <div class="interview-card">
+                    <div class="interview-icon"><i class="fas fa-code"></i></div>
+                    <h3 data-i18n="interview-coding-title">Coding Interviews</h3>
+                    <p data-i18n="interview-coding-desc">Practice coding problems and algorithms</p>
+                    <ul class="feature-list">
+                        <li data-i18n="feature-500-problems"><i class="fas fa-check"></i> 500+ coding problems</li>
+                        <li data-i18n="feature-multi-lang"><i class="fas fa-check"></i> Multiple languages</li>
+                        <li data-i18n="feature-sol-discussions"><i class="fas fa-check"></i> Solution discussions</li>
+                    </ul>
+                    <button class="btn btn-sm btn-primary" style="width: 100%; margin-top: 1rem;"
+                        data-i18n="btn-start-practice">Start Practice</button>
+                </div>
+
+                <div class="interview-card">
+                    <div class="interview-icon"><i class="fas fa-comments"></i></div>
+                    <h3 data-i18n="interview-hr-title">HR Interviews</h3>
+                    <p data-i18n="interview-hr-desc">Master common HR questions and techniques</p>
+                    <ul class="feature-list">
+                        <li data-i18n="feature-100-hr-questions"><i class="fas fa-check"></i> 100+ HR questions</li>
+                        <li data-i18n="feature-sample-answers"><i class="fas fa-check"></i> Sample answers</li>
+                        <li data-i18n="feature-video-guidance"><i class="fas fa-check"></i> Video guidance</li>
+                    </ul>
+                    <button class="btn btn-sm btn-primary" style="width: 100%; margin-top: 1rem;"
+                        data-i18n="btn-watch-videos">Watch Videos</button>
+                </div>
+
+                <div class="interview-card">
+                    <div class="interview-icon"><i class="fas fa-user-tie"></i></div>
+                    <h3>Technical Interviews</h3>
+                    <p>Prepare for system design and depth questions</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> System design topics</li>
+                        <li><i class="fas fa-check"></i> Mock interviews</li>
+                        <li><i class="fas fa-check"></i> Expert feedback</li>
+                    </ul>
+                    <button class="btn btn-sm btn-primary" style="width: 100%; margin-top: 1rem;">Book Mock</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peer Study Groups -->
+    <section class="dashboard-section study-groups-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-users"></i> <span data-i18n="section-study-groups-title">Peer Study Groups</span>
+                </h2>
+            </div>
+            <div class="study-groups-list">
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4 data-i18n="group-physics-title">Physics Concepts Discussion</h4>
+                        <span class="group-status active" data-i18n="status-active">Active</span>
+                    </div>
+                    <p class="group-desc" data-i18n="group-physics-desc">Join our physics enthusiasts for concept
+                        discussions</p>
+                    <div class="group-stats">
+                        <span data-i18n="stat-members-23"><i class="fas fa-users"></i> 23 members</span>
+                        <span data-i18n="stat-discussions-156"><i class="fas fa-comments"></i> 156 discussions</span>
+                        <span data-i18n="stat-very-active"><i class="fas fa-fire"></i> Very Active</span>
+                    </div>
+                    <button class="btn btn-sm btn-primary" style="width: 100%;" data-i18n="btn-join-group">Join
+                        Group</button>
+                </div>
+
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4>Mathematics Problem Solving</h4>
+                        <span class="group-status active">Active</span>
+                    </div>
+                    <p class="group-desc">Collaborate to solve challenging math problems</p>
+                    <div class="group-stats">
+                        <span><i class="fas fa-users"></i> 18 members</span>
+                        <span><i class="fas fa-comments"></i> 89 discussions</span>
+                        <span><i class="fas fa-fire"></i> Moderate</span>
+                    </div>
+                    <button class="btn btn-sm btn-primary" style="width: 100%;">Join Group</button>
+                </div>
+
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4>JEE Preparation 2026</h4>
+                        <span class="group-status active">Active</span>
+                    </div>
+                    <p class="group-desc">Support group for JEE aspirants</p>
+                    <div class="group-stats">
+                        <span><i class="fas fa-users"></i> 156 members</span>
+                        <span><i class="fas fa-comments"></i> 567 discussions</span>
+                        <span><i class="fas fa-fire"></i> Very Active</span>
+                    </div>
+                    <button class="btn btn-sm btn-primary" style="width: 100%;">Join Group</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scholarship Timeline -->
+    <section class="dashboard-section scholarship-timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-hourglass-half"></i> <span
+                        data-i18n="section-scholarship-timeline-title">Scholarship Application Timeline</span>
+                </h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker completed">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4 data-i18n="timeline-merit-title">Merit-Based Scholarship</h4>
+                        <p data-i18n="deadline-jan-31-2026">Application Deadline: January 31, 2026</p>
+                        <span class="status-badge completed" data-i18n="status-completed">Completed</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker active">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Government Full Scholarship</h4>
+                        <p>Application Deadline: February 28, 2026</p>
+                        <span class="status-badge active">In Progress</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker pending">
+                        <span>3</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Entrance Exam Scholarship</h4>
+                        <p>Application Deadline: March 31, 2026</p>
+                        <span class="status-badge pending">Upcoming</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-marker pending">
+                        <span>4</span>
+                    </div>
+                    <div class="timeline-content">
+                        <h4>Minority Scholarship</h4>
+                        <p>Application Deadline: April 15, 2026</p>
+                        <span class="status-badge pending">Upcoming</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alumni Network -->
+    <section class="dashboard-section alumni-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> <span data-i18n="section-alumni-title">Alumni Network &
+                        Mentorship</span>
+                </h2>
+            </div>
+            <div class="alumni-grid">
+                <div class="alumni-card">
+                    <div class="alumni-avatar">
+                        <div
+                            style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                            AR</div>
+                    </div>
+                    <div class="alumni-info">
+                        <h4 data-i18n="alumni-arun-name">Arun Reddy</h4>
+                        <p class="alumni-title" data-i18n="alumni-arun-title">Software Engineer @ Google</p>
+                        <p class="alumni-desc" data-i18n="alumni-arun-desc">Graduated 2023 | JEE Rank: 234 | Mentoring 5
+                            students</p>
+                        <button class="btn btn-sm btn-secondary" style="width: 100%;" data-i18n="btn-ask-question">Ask a
+                            Question</button>
+                    </div>
+                </div>
+
+                <div class="alumni-card">
+                    <div class="alumni-avatar">
+                        <div
+                            style="width: 80px; height: 80px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                            PS</div>
+                    </div>
+                    <div class="alumni-info">
+                        <h4 data-i18n="alumni-priya-name">Priya Sharma</h4>
+                        <p class="alumni-title" data-i18n="alumni-priya-title">Data Scientist @ Microsoft</p>
+                        <p class="alumni-desc" data-i18n="alumni-priya-desc">Graduated 2022 | NEET Score: 680 |
+                            Mentoring 8 students</p>
+                        <button class="btn btn-sm btn-secondary" style="width: 100%;" data-i18n="btn-ask-question">Ask a
+                            Question</button>
+                    </div>
+                </div>
+
+                <div class="alumni-card">
+                    <div class="alumni-avatar">
+                        <div
+                            style="width: 80px; height: 80px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">
+                            VJ</div>
+                    </div>
+                    <div class="alumni-info">
+                        <h4 data-i18n="alumni-vikram-name">Vikram Joshi</h4>
+                        <p class="alumni-title" data-i18n="alumni-vikram-title">Product Manager @ Amazon</p>
+                        <p class="alumni-desc" data-i18n="alumni-vikram-desc">Graduated 2021 | GATE Score: 78 |
+                            Mentoring 6 students</p>
+                        <button class="btn btn-sm btn-secondary" style="width: 100%;" data-i18n="btn-ask-question">Ask a
+                            Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant CTA -->
+    <section class="ai-assistant-section">
+        <div class="container">
+            <div class="ai-assistant-card">
+                <div class="ai-assistant-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <div class="ai-assistant-content">
+                    <h3 class="ai-assistant-title" data-i18n="ai-guidance-title">Need personalized guidance?</h3>
+                    <p class="ai-assistant-text" data-i18n="ai-guidance-text">Our AI assistant can help you find the
+                        perfect scholarship, understand
+                        eligibility criteria, and guide you through the application process in your preferred language.
+                    </p>
+                </div>
+                <button class="btn btn-primary btn-large" data-i18n="btn-chat-ai">Chat with AI Assistant</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer dashboard-footer">
+        <div class="container">
+            <div class="footer-simple">
+                <p>&copy; 2026 JansAarthi. <span data-i18n="footer-empowering">Empowering students across India.</span>
+                </p>
+                <div class="footer-links-simple">
+                    <a href="index.html" data-i18n="nav-home">Home</a>
+                    <a href="#" data-i18n="link-help">Help</a>
+                    <a href="#" data-i18n="link-privacy">Privacy</a>
+                    <a href="#" data-i18n="link-terms">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Core Data and Demo Mode -->
+    <script src="data.js"></script>
+    <!-- Master Visuals Engine -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tiltElements = document.querySelectorAll('.card-3d-tilt, .glass-card');
+            document.addEventListener('mousemove', (e) => {
+                const { clientX, clientY } = e;
+                tiltElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const elCenterX = rect.left + rect.width / 2;
+                    const elCenterY = rect.top + rect.height / 2;
+                    const rotateX = (clientY - elCenterY) / 50;
+                    const rotateY = (elCenterX - clientX) / 50;
+                    el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+            });
+        });
+    </script>
+    <script src="script.js?v=5"></script>
+    <script src="demo-mode.js"></script>
+
+    <!-- AI Features -->
+    <script src="application-modal.js"></script>
+
+    <!-- Gamification & Engagement -->
+    <script src="gamification.js"></script>
+    <script src="dark-mode.js"></script>
+
+    <!-- Existing Scripts -->
+    <script src="knowledge.js"></script>
+    <script type="module" src="jan-saarthi-core.js"></script>
+    <script src="translations.js"></script>
+    <!-- Advanced Hackathon Features (Phase 1-5) -->
+    <script src="services/realtime-matcher.js"></script>
+    <script src="services/location-service.js"></script>
+    <script src="components/scheme-compare.js"></script>
+    <script src="services/ml-predictor.js"></script>
+    <script src="services/gov-api-service.js"></script>
+    <script src="services/blockchain-service.js"></script>
+    <script src="services/notification-scheduler.js"></script>
+    <script src="services/collaboration-service.js"></script>
+    <script src="scripts/schemes-data.js"></script>
+    <script src="scripts/search-logic.js"></script>
+    <script src="services/polly-service.js"></script>
+    <script type="module" src="script.js"></script>
+
+    <!-- Initialize Advanced Features -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✨ Initializing advanced hackathon features...');
+
+            // Initialize real-time matcher if profile form exists
+            if (document.querySelector('[data-profile]') || document.getElementById('income')) {
+                setTimeout(() => {
+                    window.realtimeMatcher?.displayInSidebar('realtimeMatches');
+                    console.log('✅ Real-time matcher active');
+                }, 1000);
+            }
+
+            // Phase 3-5
+            window.govApiService?.syncDashboard();
+            window.collaborationService?.showCollabWidget();
+
+            // Auto-trigger location discovery
+            setTimeout(() => {
+                if (localStorage.getItem('locationEnabled') === 'true') {
+                    window.locationService?.detectLocation();
+                }
+            }, 2000);
+
+            console.log('✅ All advanced features loaded!');
+        });
+    </script>
+    <script src="premium-ui-logic.js"></script>
+</body>
+
+</html>

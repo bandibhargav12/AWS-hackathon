@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JansAarthi | My Profile</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dashboard-body profile-page">
+    <!-- Navigation Bar -->
+    <nav class="navbar dashboard-nav">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpg" alt="JansAarthi Logo" class="logo-img">
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link" data-i18n="nav-home"><i
+                            class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="student-dashboard.html" class="nav-link"><i
+                            class="fas fa-graduation-cap"></i> <span data-i18n="nav-students">Students</span></a></li>
+                <li class="nav-item"><a href="farmer-dashboard.html" class="nav-link"><i class="fas fa-seedling"></i>
+                        <span data-i18n="nav-farmers">Farmers</span></a></li>
+                <li class="nav-item"><a href="jobseeker-dashboard.html" class="nav-link"><i
+                            class="fas fa-briefcase"></i> <span data-i18n="nav-jobseekers">Job Seekers</span></a></li>
+                <li class="nav-item dropdown-lang">
+                    <button class="lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i> English <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <a href="#" data-lang="en" class="lang-option active">English</a>
+                        <a href="#" data-lang="hi" class="lang-option">हिन्दी (Hindi)</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown nav-profile-right">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        <span class="user-avatar student-bg">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <span id="userName">My Account</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html" class="active">My Profile</a></li>
+                        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Profile Hero -->
+    <section class="profile-hero">
+        <div class="container">
+            <div class="profile-header-card reveal-hidden">
+                <div class="profile-avatar-large">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200"
+                        alt="User Profile">
+                    <button class="edit-avatar-btn"><i class="fas fa-camera"></i></button>
+                </div>
+                <div class="profile-main-info">
+                    <h1 class="profile-name" id="displayFullName">User Name</h1>
+                    <p class="profile-role" id="displayRoleBadge"><i class="fas fa-user"></i> Role Placeholder</p>
+                    <div class="profile-badges">
+                        <span class="p-badge"><i class="fas fa-check-circle"></i> Verified Profile</span>
+                        <span class="p-badge"><i class="fas fa-star"></i> Pro Member</span>
+                    </div>
+                </div>
+                <div class="profile-actions">
+                    <button class="btn btn-primary"><i class="fas fa-edit"></i> Edit Profile</button>
+                    <button class="btn btn-outline" onclick="logout()"><i class="fas fa-sign-out-alt"></i>
+                        Logout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Content -->
+    <section class="profile-content">
+        <div class="container">
+            <div class="profile-grid">
+                <!-- Left Column: Details -->
+                <div class="profile-sidebar reveal-hidden">
+                    <div class="profile-card-premium">
+                        <h3 class="card-title-p"><i class="fas fa-info-circle"></i> Personal Information</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <span class="info-label">Email</span>
+                                <span class="info-value" id="displayEmail">email@example.com</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Phone</span>
+                                <span class="info-value" id="displayPhone">+91 00000 00000</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">District</span>
+                                <span class="info-value" id="displayDistrict">City, District</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">State</span>
+                                <span class="info-value" id="displayState">State</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" id="skillsLabel">Skills</span>
+                                <span class="info-value" id="displaySkills">Placeholder</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Interests</span>
+                                <span class="info-value" id="displayInterests">Placeholder</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card-premium mt-4">
+                        <h3 class="card-title-p"><i class="fas fa-shield-alt"></i> Account Security</h3>
+                        <button class="btn btn-text-p btn-block"><i class="fas fa-key"></i> Change Password</button>
+                        <button class="btn btn-text-p btn-block text-danger" onclick="logout()"><i
+                                class="fas fa-sign-out-alt"></i>
+                            Logout</button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Activity & Stats -->
+                <div class="profile-main reveal-hidden">
+                    <div class="stats-row-p">
+                        <div class="stat-card-p">
+                            <div class="stat-icon-p blue"><i class="fas fa-check-double"></i></div>
+                            <div class="stat-info-p">
+                                <h4>Applied</h4>
+                                <span>12 Schemes</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-p">
+                            <div class="stat-icon-p green"><i class="fas fa-hourglass-half"></i></div>
+                            <div class="stat-info-p">
+                                <h4>Pending</h4>
+                                <span>3 Applications</span>
+                            </div>
+                        </div>
+                        <div class="stat-card-p">
+                            <div class="stat-icon-p saffron"><i class="fas fa-trophy"></i></div>
+                            <div class="stat-info-p">
+                                <h4>Rewards</h4>
+                                <span>₹2,500</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card-premium mt-4">
+                        <h3 class="card-title-p"><i class="fas fa-history"></i> Recent Activity</h3>
+                        <div class="activity-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <p class="timeline-text">Applied for <strong>PM Vidya Lakshmi Scholarship</strong>
+                                    </p>
+                                    <span class="timeline-date">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <p class="timeline-text">Profile verification completed by
+                                        <strong>DigiLocker</strong>
+                                    </p>
+                                    <span class="timeline-date">Yesterday</span>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-point"></div>
+                                <div class="timeline-content">
+                                    <p class="timeline-text">Updated skills to include <strong>Cloud Computing</strong>
+                                    </p>
+                                    <span class="timeline-date">3 days ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-card-premium mt-4">
+                        <h3 class="card-title-p"><i class="fas fa-heart"></i> Saved Items</h3>
+                        <div class="saved-grid">
+                            <div class="saved-item">
+                                <i class="fas fa-leaf text-green"></i>
+                                <span>Organic Farming Guide</span>
+                            </div>
+                            <div class="saved-item">
+                                <i class="fas fa-briefcase text-red"></i>
+                                <span>SSC CGL 2026 Notification</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-simple">
+        <div class="container">
+            <p>&copy; 2026 JansAarthi. Your Civic Companion.</p>
+        </div>
+    </footer>
+
+    <script src="translations.js"></script>
+    <script>
+        // Load user profile data
+        function loadProfileData() {
+            const userData = JSON.parse(localStorage.getItem('saffronSpiritUser'));
+
+            if (!userData) {
+                window.location.href = 'register.html';
+                return;
+            }
+
+            // Populate profile information
+            document.getElementById('displayFullName').textContent = userData.fullName || 'User Name';
+            document.getElementById('displayEmail').textContent = userData.email || 'N/A';
+            document.getElementById('displayPhone').textContent = userData.phone || 'N/A';
+
+            const roleText = userData.role ? userData.role.charAt(0).toUpperCase() + userData.role.slice(1) : 'User';
+            document.getElementById('displayRoleBadge').innerHTML = `<i class="fas fa-user"></i> ${roleText}`;
+            document.getElementById('userName').textContent = userData.fullName.split(' ')[0];
+
+            // Set location
+            document.getElementById('displayDistrict').textContent = userData.district || 'N/A';
+            document.getElementById('displayState').textContent = userData.state || 'India';
+
+            // Set skills if available
+            const skillsEl = document.getElementById('displaySkills');
+            if (skillsEl && userData.skills) {
+                skillsEl.textContent = userData.skills;
+            }
+
+            // Set interests if available
+            const interestsEl = document.getElementById('displayInterests');
+            if (interestsEl && userData.interests) {
+                interestsEl.textContent = userData.interests;
+            }
+        }
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', loadProfileData);
+
+        // Logout function
+        function logout() {
+            localStorage.removeItem('saffronSpiritUser');
+            localStorage.removeItem('userRole');
+            localStorage.removeItem('preferredLang');
+            window.location.href = 'index.html';
+        }
+
+        // Scroll animations
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-hidden').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>

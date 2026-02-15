@@ -1,0 +1,245 @@
+/* 
+ * JansAarthi - Student Dashboard Professional CSS Overhaul
+ * Theme: Premium Education, Academic, Reliable
+ * Palette: Deep Blue, Crisp White, Soft Slate
+ * Mirroring Farmer Dashboard Structure for Parity
+ */
+
+:root {
+    --student-primary: #1e40af;
+    /* Deep Blue */
+    --student-primary-light: #3b82f6;
+    --student-primary-subtle: #eff6ff;
+    --student-white: #ffffff;
+    --student-bg: #f8fafc;
+    --student-text: #0f172a;
+    --student-text-muted: #64748b;
+    --student-border: #e2e8f0;
+    --student-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --student-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Base Body Styles */
+body.student-dashboard {
+    background-color: var(--student-bg);
+    color: var(--student-text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.6;
+}
+
+/* Sidebar/Navigation Redesign */
+.student-dashboard .dashboard-nav {
+    background: var(--student-white) !important;
+    border-bottom: 1px solid var(--student-border) !important;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.student-dashboard .nav-link {
+    color: var(--student-text-muted) !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.student-dashboard .nav-link:hover,
+.student-dashboard .nav-link.active {
+    color: var(--student-primary) !important;
+    background: var(--student-primary-subtle) !important;
+}
+
+/* Hero Section - Clean & Informative */
+.dashboard-hero {
+    background: var(--student-white);
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--student-border);
+    margin-bottom: 2rem;
+}
+
+.user-profile-summary {
+    background: var(--student-primary-subtle) !important;
+    border: 1px solid var(--student-primary-light) !important;
+    border-radius: 1rem;
+    padding: 1rem;
+    width: 100%;
+}
+
+/* Generic Card Container (Used for all sections) */
+.dashboard-section {
+    padding: 4rem 0;
+}
+
+.section-header-dashboard {
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--student-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.section-subtitle {
+    color: var(--student-text-muted) !important;
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* Card Styling - The "Professional" Look */
+.scheme-card,
+.scholarship-item,
+.exam-card,
+.material-card,
+.mock-test-item,
+.opportunity-card,
+.skill-course,
+.analytics-card,
+.quick-action-card-new {
+    background: var(--student-white);
+    border: 1px solid var(--student-border);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: var(--student-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scheme-card:hover,
+.scholarship-item:hover,
+.exam-card:hover,
+.material-card:hover,
+.opportunity-card:hover,
+.skill-course:hover,
+.quick-action-card-new:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--student-shadow-hover);
+    border-color: var(--student-primary-light);
+}
+
+/* Quick Actions Grid Mirroring Farmer */
+.quick-actions-grid-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.qa-icon-wrap {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.student-color-bg {
+    background: var(--student-primary-subtle);
+    color: var(--student-primary);
+}
+
+/* Custom Student Specifics */
+.student-color {
+    color: var(--student-primary);
+}
+
+.student-bg {
+    background-color: var(--student-primary);
+    color: var(--student-white);
+}
+
+/* Utilities */
+.btn-primary {
+    background-color: var(--student-primary);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1e3a8a;
+    transform: scale(1.02);
+}
+
+.btn-outline {
+    border: 2px solid var(--student-primary);
+    color: var(--student-primary) !important;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--student-primary-subtle);
+}
+
+.btn-mini {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    border: none;
+    border-radius: 0.5rem;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-mini:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* Badge Styling */
+.hero-badge.student-badge {
+    background: var(--student-primary-subtle);
+    color: var(--student-primary);
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Grid Layouts */
+.schemes-grid,
+.materials-grid,
+.opportunities-grid,
+.skills-grid,
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+/* Performance Tracker specific */
+.exam-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-hero {
+        padding: 2rem 0;
+    }
+
+    .dashboard-section {
+        padding: 2rem 0;
+    }
+}

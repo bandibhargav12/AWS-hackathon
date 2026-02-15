@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Farmer Dashboard - Access farming schemes, crop recommendations, and agricultural support">
+    <title>Farmer Dashboard - JansAarthi</title>
+    <link rel="stylesheet" href="styles.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="farmer.css?v=4">
+    <link rel="stylesheet" href="realtime-matcher.css">
+    <link rel="stylesheet" href="geo-compare.css">
+    <script src="access-control.js?v=timestamp_fix"></script>
+    <link rel="stylesheet" href="master-visuals.css">
+    <style>
+        /* Premium XP Badge (Farmer Green) */
+        .xp-badge {
+            background: rgba(22, 163, 74, 0.1);
+            /* Green tint */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(22, 163, 74, 0.3);
+            padding: 6px 14px;
+            border-radius: 999px;
+            color: #15803d;
+            /* Green text */
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .xp-badge:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
+            background: rgba(22, 163, 74, 0.15);
+        }
+
+        .xp-badge i {
+            color: #f59e0b;
+            /* Gold Trophy */
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+            font-size: 1rem;
+        }
+
+        .xp-divider {
+            color: #cbd5e1;
+            font-weight: 400;
+            margin-left: 2px;
+        }
+
+        /* Farmer Search Controls */
+        .farmer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 0 auto 2rem auto;
+            padding: 1rem 1.5rem;
+            background: white;
+            border-radius: 99px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            flex-wrap: wrap;
+            align-items: center;
+            max-width: 750px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+        }
+
+        .farmer-controls::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 30%;
+            right: 30%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #22c55e, transparent);
+            /* Green accent */
+            opacity: 0.6;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .search-wrapper {
+            flex: 2;
+            min-width: 280px;
+            position: relative;
+        }
+
+        .search-wrapper i {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #16a34a;
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1.5rem 0.8rem 3rem;
+            border: 2px solid #f1f5f9;
+            border-radius: 99px;
+            font-size: 1rem;
+            background: #f8fafc;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            background: white;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            .farmer-controls {
+                border-radius: 20px;
+                padding: 1.5rem;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-body farmer-dashboard">
+    <!-- Navigation Bar -->
+    <nav class="navbar dashboard-nav">
+        <!-- Advanced Feature: Real-time Matcher Sidebar -->
+        <div class="realtime-sidebar" id="realtimeMatches"></div>
+        <div id="comparison-portal"></div>
+
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpg" alt="JansAarthi Logo" class="logo-img">
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="#schemes" class="nav-link"><i class="fas fa-money-bill-wave"></i>
+                        Schemes</a></li>
+                <li class="nav-item"><a href="#crops" class="nav-link"><i class="fas fa-leaf"></i> Crop Guides</a></li>
+                <li class="nav-item"><a href="#market" class="nav-link"><i class="fas fa-chart-line"></i> Market
+                        Prices</a></li>
+                <li class="nav-item"><a href="#weather" class="nav-link"><i class="fas fa-cloud-sun"></i> Weather</a>
+                </li>
+                <li class="nav-item dropdown-lang">
+                    <a href="#" class="nav-link lang-btn" id="langBtn">
+                        <i class="fas fa-globe"></i> English <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <a href="#" data-lang="en" class="lang-option active">English</a>
+                        <a href="#" data-lang="hi" class="lang-option">हिन्दी (Hindi)</a>
+                        <a href="#" data-lang="te" class="lang-option">తెలుగు (Telugu)</a>
+                    </div>
+                </li>
+                <li class="nav-item dropdown nav-profile-right">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        <span class="user-avatar farmer-bg">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <span id="userName">My Account</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="profile.html">My Profile</a></li>
+                        <li><a href="index.html">Main Home</a></li>
+                        <li><a href="#" onclick="logout(); return false;">Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Hero Section -->
+    <section class="dashboard-hero animate-entrance stagger-1">
+        <div class="dashboard-hero-split dashboard-hero-image-left">
+            <!-- Left Side - Image -->
+            <div class="dashboard-hero-image">
+                <img src="farmer.jpeg" alt="Farmer Success" class="hero-dashboard-img">
+            </div>
+
+            <!-- Right Side - Welcome Text -->
+            <div class="dashboard-hero-content">
+                <div class="hero-badge farmer-badge">
+                    <i class="fas fa-seedling"></i>
+                    Farmer Dashboard
+                </div>
+                <h1 class="dashboard-hero-title">
+                    Welcome, <span class="text-saffron" id="userNameHero">Kisan Mitra</span>!
+                </h1>
+                <p class="dashboard-hero-subtitle">
+                    Empowering you with real-time crop recommendations, market prices, and soil wisdom.
+                </p>
+
+                <!-- NEW: Interactive Geo-Discovery Map (Mock) -->
+                <div class="glass-card animate-entrance stagger-2" style="margin-top: 1.5rem; padding: 1rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.8rem;">
+                        <h3 style="font-size: 0.9rem; margin: 0;"><i class="fas fa-map-marked-alt"
+                                style="color: #16a34a;"></i> Nearby Opportunities</h3>
+                        <span class="badge-premium badge-emerald" style="font-size: 0.6rem;">State: Maharashtra</span>
+                    </div>
+                    <div
+                        style="height: 150px; background: #f1f5f9; border-radius: 12px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                        <div
+                            style="position: absolute; width: 100%; height: 100%; background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Blank_Map_of_India.svg/800px-Blank_Map_of_India.svg.png') center/contain no-repeat; opacity: 0.3;">
+                        </div>
+                        <div class="map-ping"
+                            style="position: absolute; top: 40%; left: 45%; width: 12px; height: 12px; background: #22c55e; border-radius: 50%; box-shadow: 0 0 0 10px rgba(34, 197, 94, 0.2); animation: mapPing 2s infinite;">
+                        </div>
+                        <div style="z-index: 1; font-weight: 700; color: #16a34a; font-size: 0.8rem;">3 New Subsidies in
+                            your District</div>
+                    </div>
+                </div>
+
+                <style>
+                    @keyframes mapPing {
+                        0% {
+                            transform: scale(1);
+                            opacity: 1;
+                        }
+
+                        100% {
+                            transform: scale(3);
+                            opacity: 0;
+                        }
+                    }
+                </style>
+                <div class="dashboard-quick-stats">
+                    <div class="quick-stat">
+                        <div class="quick-stat-number">50+</div>
+                        <div class="quick-stat-label">Govt Schemes</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-number">100+</div>
+                        <div class="quick-stat-label">Crop Guides</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="quick-stat-number">500+</div>
+                        <div class="quick-stat-label">Market Prices</div>
+                    </div>
+                </div>
+
+                <!-- User Profile Summary -->
+                <div class="user-profile-summary"
+                    style="margin-top: 1.5rem; padding: 1rem; background: rgba(34, 197, 94, 0.1); border-radius: 0.75rem; border: 1px solid rgba(34, 197, 94, 0.2); width: 100%;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; font-size: 0.85rem;">
+                        <div>
+                            <span style="color: #64748b; font-weight: 600; display: block;">Location</span>
+                            <span id="userLocation" style="color: #0f172a; font-weight: 700;">Loading...</span>
+                        </div>
+                        <div>
+                            <span style="color: #64748b; font-weight: 600; display: block;">Interests</span>
+                            <span id="userInterests" style="color: #0f172a; font-weight: 700;">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-hero-actions">
+                    <button class="btn btn-primary">
+                        <i class="fas fa-search"></i> Explore Schemes
+                    </button>
+                    <button class="btn btn-outline" data-open-chat>
+                        <i class="fas fa-robot"></i> <span data-i18n="btn-ask-ai">Ask AI Assistant</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="openRecommendationsModal()"
+                        style="background: #22c55e; border-color: #22c55e;">
+                        <i class="fas fa-leaf"></i> Best Crops
+                    </button>
+                </div>
+
+                <!-- Quick Feature Buttons -->
+                <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; font-size: 0.9rem;">
+                    <button class="btn btn-mini" onclick="openOutcomesModal()"
+                        style="background: #3b82f6; border: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-coins"></i> Subsidies Earned
+                    </button>
+                    <button class="btn btn-mini" onclick="openBookmarksModal()"
+                        style="background: #f59e0b; border: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-bookmark"></i> Bookmarks
+                    </button>
+                    <button class="btn btn-mini" onclick="openAnalyticsDashboard()"
+                        style="background: #8b5cf6; border: none; padding: 0.5rem 1rem; font-size: 0.85rem;">
+                        <i class="fas fa-chart-bar"></i> Platform Impact
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="dashboard-section quick-actions-section">
+        <div class="container">
+            <!-- Quick Actions Grid -->
+            <div class="quick-actions-grid-premium">
+                <div class="quick-action-card-new">
+                    <div class="qa-icon-wrap farmer-color-bg">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h4>Check PM-KISAN</h4>
+                    <p>Verify your installment status</p>
+                    <button class="btn btn-outline btn-xs">Check Now →</button>
+                </div>
+                <div class="quick-action-card-new">
+                    <div class="qa-icon-wrap farmer-color-bg">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Market Prices</h4>
+                    <p>Today's mandi rates</p>
+                    <button class="btn btn-outline btn-xs">View Prices →</button>
+                </div>
+                <div class="quick-action-card-new">
+                    <div class="qa-icon-wrap farmer-color-bg">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h4>Weather Forecast</h4>
+                    <p>7-day prediction</p>
+                    <button class="btn btn-outline btn-xs">View Weather →</button>
+                </div>
+                <div class="quick-action-card-new">
+                    <div class="qa-icon-wrap farmer-color-bg">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <h4>Soil Health Card</h4>
+                    <p>Apply or download</p>
+                    <button class="btn btn-outline btn-xs">Get Card →</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Government Farming Schemes -->
+    <section class="dashboard-section schemes-section" id="schemes">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">Government Farming Schemes</h2>
+                <p class="section-subtitle">Financial support and subsidies for farmers</p>
+            </div>
+
+            <div class="schemes-grid">
+                <div class="scheme-card featured-scheme">
+                    <div class="scheme-badge">Most Popular</div>
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)</h3>
+                    <p class="scheme-description">Income support scheme providing ₹6,000 per year in three equal
+                        installments directly to bank accounts of farmer families.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Benefits:</span>
+                            <span class="detail-value">₹6,000/year (3 installments)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Eligibility:</span>
+                            <span class="detail-value">All landholding farmer families</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Documents:</span>
+                            <span class="detail-value">Aadhar, Bank account, Land records</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Check Status</button>
+                        <button class="btn btn-outline btn-small">Register</button>
+                        <button class="btn btn-text">FAQs</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">Pradhan Mantri Fasal Bima Yojana (PMFBY)</h3>
+                    <p class="scheme-description">Comprehensive crop insurance scheme covering pre-sowing to
+                        post-harvest losses due to natural calamities.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Premium:</span>
+                            <span class="detail-value">2% (Kharif), 1.5% (Rabi)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Coverage:</span>
+                            <span class="detail-value">Natural disasters, pest attacks</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Claim:</span>
+                            <span class="detail-value">Sum insured for damaged crops</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Apply Now</button>
+                        <button class="btn btn-text">Learn More</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">Kisan Credit Card (KCC) Scheme</h3>
+                    <p class="scheme-description">Credit facility for farmers to purchase agricultural inputs, meet
+                        working capital needs, and avail short-term loans.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Credit Limit:</span>
+                            <span class="detail-value">Based on land holding & crops</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Interest:</span>
+                            <span class="detail-value">4% for timely repayment</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Validity:</span>
+                            <span class="detail-value">5 years, renewable</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Apply for KCC</button>
+                        <button class="btn btn-text">Eligibility</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">Soil Health Card Scheme</h3>
+                    <p class="scheme-description">Provides soil health cards to farmers containing crop-wise
+                        recommendations on nutrients and fertilizers.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Benefits:</span>
+                            <span class="detail-value">Free soil testing & recommendations</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Frequency:</span>
+                            <span class="detail-value">Once every 3 years</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">How:</span>
+                            <span class="detail-value">Visit nearest soil testing lab</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Get Card</button>
+                        <button class="btn btn-text">Find Lab</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon state">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">State Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">PM Kusum Yojana (Solar Pump)</h3>
+                    <p class="scheme-description">Financial assistance for installation of solar pumps and
+                        grid-connected solar power plants in rural areas.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Subsidy:</span>
+                            <span class="detail-value">Up to 90% of total cost</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">For:</span>
+                            <span class="detail-value">Solar pumps, solar plants</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Benefit:</span>
+                            <span class="detail-value">Reduced electricity cost</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Apply</button>
+                        <button class="btn btn-text">Details</button>
+                    </div>
+                </div>
+
+                <div class="scheme-card">
+                    <div class="scheme-header">
+                        <div class="scheme-icon central">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="scheme-level">Central Scheme</div>
+                    </div>
+                    <h3 class="scheme-title">Paramparagat Krishi Vikas Yojana (Organic Farming)</h3>
+                    <p class="scheme-description">Promotes organic farming through cluster approach and certification
+                        support with financial assistance.</p>
+                    <div class="scheme-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Assistance:</span>
+                            <span class="detail-value">₹50,000/cluster for 3 years</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Support:</span>
+                            <span class="detail-value">Seeds, fertilizers, certification</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Training:</span>
+                            <span class="detail-value">Organic farming techniques</span>
+                        </div>
+                    </div>
+                    <div class="scheme-actions">
+                        <button class="btn btn-primary btn-small">Join Program</button>
+                        <button class="btn btn-text">Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crop Recommendations -->
+    <!-- FORCE UI UPDATES -->
+    <!-- Crop Recommendations -->
+    <section class="dashboard-section crops-section" id="crops">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title" data-i18n="dashboard-crops">Crop Recommendations</h2>
+                <p class="section-subtitle">Season-wise crop guidance for better yields</p>
+            </div>
+
+            <!-- NEW CROP SEARCH BAR -->
+            <div class="farmer-controls">
+                <div class="search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="search-input" placeholder="Search crops (e.g., Rice, Wheat)...">
+                </div>
+            </div>
+
+            <!-- Season Tabs -->
+            <div class="season-tabs">
+                <button class="season-tab active" data-season="kharif">
+                    <span class="season-icon">🌾</span>
+                    Kharif (Monsoon)
+                </button>
+                <button class="season-tab" data-season="rabi">
+                    <span class="season-icon">🌱</span>
+                    Rabi (Winter)
+                </button>
+                <button class="season-tab" data-season="zaid">
+                    <span class="season-icon">☀️</span>
+                    Zaid (Summer)
+                </button>
+            </div>
+
+            <div class="crops-grid">
+                <div class="crop-card" data-season="kharif">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/3808517/pexels-photo-3808517.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Rice Paddy Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Most Profitable</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Rice (Paddy)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>4.5 - 6.0 T/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹2,203/Q</strong>
+                                <span>Current MSP</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Clayey, Alluvial Loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Moderate to High</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://www.drishtiias.com/daily-updates/daily-news-analysis/national-rice-policy"
+                                target="_blank" class="btn btn-primary btn-block">Cultivation Guide <i
+                                    class="fas fa-book-open"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="kharif">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/3962287/pexels-photo-3962287.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Cotton Plant Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Cash Crop</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-cloud"></i> Cotton (Kharif)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>1.8 - 2.5 T/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹6,620/Q</strong>
+                                <span>Current MSP</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Black Soil (Regur)</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Moderate</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://cotcorp.org.in/" target="_blank" class="btn btn-primary btn-block">Market
+                                Insights <i class="fas fa-chart-line"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="kharif">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/12844288/pexels-photo-12844288.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Sugarcane Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Commercial Crop</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-industry"></i> Sugarcane</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>70 - 100 T/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹3,150/T (FRP)</strong>
+                                <span>Fair Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Clayey, Loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Growth</strong>
+                                <span>10 - 12 Months</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://nfcsf.com/" target="_blank" class="btn btn-primary btn-block">Market
+                                Prices
+                                <i class="fas fa-external-link-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="kharif">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/2581875/pexels-photo-2581875.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Maize Corn Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Kharif & Rabi</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Maize (Corn)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>50 - 60 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹1,850/Q</strong>
+                                <span>Govt Support Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Well-drained loamy</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Moderate to High</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://www.indiastat.com/" target="_blank"
+                                class="btn btn-primary btn-block">Cultivation Guide <i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="kharif">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/5691619/pexels-photo-5691619.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Pulse Crop Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Kharif Season</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Pulses (Arhar/Tur)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>15 - 20 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹6,000/Q</strong>
+                                <span>Current Market Rate</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Black, Sandy loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Growth Period</strong>
+                                <span>Jun - Mar (9 months)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://nfcsf.com/" target="_blank" class="btn btn-primary btn-block">Market
+                                Prices
+                                <i class="fas fa-chart-line"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="kharif">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/6621519/pexels-photo-6621519.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Groundnut Peanut Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Kharif & Rabi</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Groundnut</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>30 - 35 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹5,500/Q</strong>
+                                <span>Average Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Sandy loam, Red</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Low to Moderate</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://farms.gov.in/" target="_blank" class="btn btn-primary btn-block">Growing
+                                Tips <i class="fas fa-sprout"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rabi Season Crops -->
+                <div class="crop-card" data-season="rabi">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/4169217/pexels-photo-4169217.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Wheat Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">High Demand</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Wheat</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>40 - 50 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹2,125/Q</strong>
+                                <span>Current MSP</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Well-drained loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Moderate (3-4 irrigations)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://www.fao.org/" target="_blank" class="btn btn-primary btn-block">Cultivation
+                                Guide <i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="rabi">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/4179088/pexels-photo-4179088.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Barley Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Winter Crop</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Barley</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>30 - 40 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹1,950/Q</strong>
+                                <span>Market Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Sandy loam, Clay</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Growth Period</strong>
+                                <span>Oct - Mar (6 months)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://farms.gov.in/" target="_blank" class="btn btn-primary btn-block">Growing
+                                Tips <i class="fas fa-sprout"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="rabi">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/5691619/pexels-photo-5691619.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Gram/Chickpea Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Protein Rich</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Gram (Chickpea)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>15 - 20 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹5,100/Q</strong>
+                                <span>Current MSP</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Black, Clay loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Low (Rain-fed)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://nfcsf.com/" target="_blank" class="btn btn-primary btn-block">Market
+                                Prices
+                                <i class="fas fa-chart-line"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="rabi">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/5691604/pexels-photo-5691604.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Lentil Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Winter Pulse</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Lentil (Masoor)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>18 - 24 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹6,500/Q</strong>
+                                <span>Current Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Well-drained loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Growth Period</strong>
+                                <span>Oct - Mar (6 months)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://www.fao.org/" target="_blank" class="btn btn-primary btn-block">Cultivation
+                                Guide <i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="rabi">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/4179088/pexels-photo-4179088.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Mustard Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Oil Crop</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Mustard (Sarso)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>15 - 20 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹5,800/Q</strong>
+                                <span>Market Rate</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Loam, Sandy loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Low to Moderate</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://nfcsf.com/" target="_blank" class="btn btn-primary btn-block">Market
+                                Info
+                                <i class="fas fa-chart-line"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Zaid Season Crops -->
+                <div class="crop-card" data-season="zaid">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/3607217/pexels-photo-3607217.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Watermelon Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Summer Fruit</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Watermelon</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>250 - 350 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹1,500 - 3,000/Q</strong>
+                                <span>Seasonal Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Sandy loam, Well-drained</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>High (Drip irrigation)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://www.indiastat.com/" target="_blank"
+                                class="btn btn-primary btn-block">Cultivation Guide <i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="zaid">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/3962287/pexels-photo-3962287.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Muskmelon Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">High Value</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Muskmelon (Kharbuja)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>200 - 250 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹2,000 - 4,000/Q</strong>
+                                <span>Seasonal Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Sandy loam, Sandy</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Growth Period</strong>
+                                <span>Mar - Jun (3-4 months)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://farms.gov.in/" target="_blank" class="btn btn-primary btn-block">Growing
+                                Tips <i class="fas fa-sprout"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="zaid">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/2299829/pexels-photo-2299829.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Cucumber Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Vegetable</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Cucumber</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>200 - 300 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹1,000 - 2,000/Q</strong>
+                                <span>Market Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Well-drained loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>High (Regular irrigation)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://www.indiastat.com/" target="_blank"
+                                class="btn btn-primary btn-block">Cultivation Guide <i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="zaid">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/4959856/pexels-photo-4959856.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Pumpkin Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Summer Crop</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Pumpkin (Kaddu)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>300 - 400 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹800 - 1,500/Q</strong>
+                                <span>Market Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Sandy loam, Fertile</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Moderate (Drip ideal)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://farms.gov.in/" target="_blank" class="btn btn-primary btn-block">Growing
+                                Tips <i class="fas fa-sprout"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="zaid">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/5691565/pexels-photo-5691565.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Okra/Bhindi Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Quick Crop</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Okra (Bhindi)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>80 - 100 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹1,500 - 3,500/Q</strong>
+                                <span>Seasonal Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Well-drained loam</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Growth Period</strong>
+                                <span>Apr - Jul (4 months)</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://www.fao.org/" target="_blank" class="btn btn-primary btn-block">Cultivation
+                                Guide <i class="fas fa-book"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="crop-card" data-season="zaid">
+                    <div class="crop-img-container">
+                        <img src="https://images.pexels.com/photos/4959856/pexels-photo-4959856.jpeg?auto=compress&cs=tinysrgb&w=500"
+                            alt="Bottle Gourd Field" class="crop-img img-card-small">
+                        <div class="crop-overlay"></div>
+                        <span class="crop-badge">Vegetable</span>
+                    </div>
+                    <div class="crop-info">
+                        <h3 class="crop-title"><i class="fas fa-leaf"></i> Bottle Gourd (Lauki)</h3>
+                        <div class="crop-stats">
+                            <div class="crop-stat">
+                                <strong>200 - 250 Q/Ha</strong>
+                                <span>Yield Potential</span>
+                            </div>
+                            <div class="crop-stat">
+                                <strong>₹1,200 - 2,500/Q</strong>
+                                <span>Market Price</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-criteria">
+                            <div class="criteria-item">
+                                <strong>Ideal Soil</strong>
+                                <span>Sandy loam, Well-drained</span>
+                            </div>
+                            <div class="criteria-item">
+                                <strong>Water Need</strong>
+                                <span>Moderate to High</span>
+                            </div>
+                        </div>
+                        <div class="scholarship-actions">
+                            <a href="https://farms.gov.in/" target="_blank" class="btn btn-primary btn-block">Growing
+                                Tips <i class="fas fa-sprout"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <section class="dashboard-section soil-section">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-leaf text-saffron"></i> Soil Management & Testing
+                </h2>
+            </div>
+            <div class="soil-grid">
+                <div class="soil-card">
+                    <div class="soil-header">
+                        <h3>Soil Health Card Status</h3>
+                        <span class="status-badge active">Valid</span>
+                    </div>
+                    <div class="soil-info">
+                        <div class="info-row">
+                            <span class="label">Soil Type:</span>
+                            <span class="value">Black Loam</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">pH Level:</span>
+                            <span class="value">6.8 (Neutral)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Organic Matter:</span>
+                            <span class="value">2.1% (Good)</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Last Tested:</span>
+                            <span class="value">Jan 15, 2026</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="label">Next Test Due:</span>
+                            <span class="value">Jan 15, 2027</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" style="margin-top: 1rem;">View Full Report</button>
+                </div>
+
+                <div class="soil-card">
+                    <div class="soil-header">
+                        <h3>Nutrient Recommendations</h3>
+                    </div>
+                    <div class="nutrients-list">
+                        <div class="nutrient-item">
+                            <div class="nutrient-name">Nitrogen (N)</div>
+                            <div class="nutrient-bar">
+                                <div style="background: #3498db; width: 65%;"></div>
+                            </div>
+                            <div class="nutrient-value">Low - Add 40 kg/hectare</div>
+                        </div>
+                        <div class="nutrient-item">
+                            <div class="nutrient-name">Phosphorus (P)</div>
+                            <div class="nutrient-bar">
+                                <div style="background: #e74c3c; width: 45%;"></div>
+                            </div>
+                            <div class="nutrient-value">Low - Add 20 kg/hectare</div>
+                        </div>
+                        <div class="nutrient-item">
+                            <div class="nutrient-name">Potassium (K)</div>
+                            <div class="nutrient-bar">
+                                <div style="background: #27ae60; width: 80%;"></div>
+                            </div>
+                            <div class="nutrient-value">Good - Add 15 kg/hectare</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="soil-card">
+                    <div class="soil-header">
+                        <h3>Soil Conservation Tips</h3>
+                    </div>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-check-circle"></i> Practice crop rotation to maintain soil fertility
+                        </li>
+                        <li><i class="fas fa-check-circle"></i> Use compost or farm manure regularly</li>
+                        <li><i class="fas fa-check-circle"></i> Implement contour farming to prevent erosion</li>
+                        <li><i class="fas fa-check-circle"></i> Avoid excessive tillage and pesticide use</li>
+                        <li><i class="fas fa-check-circle"></i> Plant cover crops in off-season</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section pest-management-section">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-bug text-saffron"></i> Pest & Disease Management
+                </h2>
+            </div>
+            <div class="pest-grid">
+                <div class="pest-card">
+                    <div class="pest-header">
+                        <h3>Common Pests in Your Region</h3>
+                    </div>
+                    <div class="pest-list">
+                        <div class="pest-item">
+                            <div class="pest-icon">🐛</div>
+                            <div class="pest-info">
+                                <h4>Armyworm</h4>
+                                <p>Damages crops: Rice, Sugarcane, Cotton</p>
+                                <div class="control-method">
+                                    <strong>Control:</strong> Spray neem oil or pyrethroids
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-secondary">Learn More</button>
+                        </div>
+                        <div class="pest-item">
+                            <div class="pest-icon">🦗</div>
+                            <div class="pest-info">
+                                <h4>Grasshopper</h4>
+                                <p>Damages crops: All crops, especially groundnut</p>
+                                <div class="control-method">
+                                    <strong>Control:</strong> Use biopesticides or traps
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-secondary">Learn More</button>
+                        </div>
+                        <div class="pest-item">
+                            <div class="pest-icon">🕷️</div>
+                            <div class="pest-info">
+                                <h4>Mite Infestation</h4>
+                                <p>Damages crops: Cotton, Groundnut, Chilli</p>
+                                <div class="control-method">
+                                    <strong>Control:</strong> Use sulfur dusting or acaricides
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-secondary">Learn More</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pest-card">
+                    <div class="pest-header">
+                        <h3>Disease Alerts</h3>
+                    </div>
+                    <div class="disease-alerts">
+                        <div class="disease-alert warning">
+                            <div class="alert-badge">⚠️</div>
+                            <div class="alert-content">
+                                <h4>Early Blight (Tomato)</h4>
+                                <p>Conditions favorable. Start preventive spray with Mancozeb.</p>
+                                <span class="timestamp">Alert issued 2 hours ago</span>
+                            </div>
+                        </div>
+                        <div class="disease-alert info">
+                            <div class="alert-badge">ℹ️</div>
+                            <div class="alert-content">
+                                <h4>Powdery Mildew (Groundnut)</h4>
+                                <p>Risk: Low. Monitor crops after rainfall.</p>
+                                <span class="timestamp">Last updated today</span>
+                            </div>
+                        </div>
+                        <div class="disease-alert success">
+                            <div class="alert-badge">✓</div>
+                            <div class="alert-content">
+                                <h4>Leaf Spot (Cotton)</h4>
+                                <p>No risk currently. Continue regular monitoring.</p>
+                                <span class="timestamp">Monitoring since 1 week</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pest-card">
+                    <div class="pest-header">
+                        <h3>Organic Pest Control Methods</h3>
+                    </div>
+                    <ul class="organic-methods">
+                        <li><strong>Neem Oil:</strong> Spray on leaves for soft-bodied insects</li>
+                        <li><strong>Bacillus thuringiensis:</strong> For caterpillars and worms</li>
+                        <li><strong>Companion Planting:</strong> Marigold repels many pests</li>
+                        <li><strong>Yellow Sticky Traps:</strong> For whiteflies and thrips</li>
+                        <li><strong>Pheromone Traps:</strong> For specific moth species</li>
+                        <li><strong>Natural Predators:</strong> Encourage ladybugs and wasps</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section equipment-section">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-tools text-saffron"></i> Farm Equipment & Machinery
+                </h2>
+            </div>
+            <div class="equipment-grid">
+                <div class="equipment-card">
+                    <div class="equipment-icon">🚜</div>
+                    <h3>Tractor</h3>
+                    <p class="desc">For ploughing, harrowing & transportation</p>
+                    <div class="specs">
+                        <span class="spec-item">Power: 35-45 HP</span>
+                        <span class="spec-item">Cost: ₹4-6 Lakhs</span>
+                    </div>
+                    <div class="subsidy-info">
+                        <strong>Subsidy Available:</strong> 25-50% under various schemes
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 0.5rem;">View
+                        Details</button>
+                </div>
+
+                <div class="equipment-card">
+                    <div class="equipment-icon">🌾</div>
+                    <h3>Thresher</h3>
+                    <p class="desc">For grain separation and cleaning</p>
+                    <div class="specs">
+                        <span class="spec-item">Capacity: 2-3 Ton/hour</span>
+                        <span class="spec-item">Cost: ₹1-2 Lakhs</span>
+                    </div>
+                    <div class="subsidy-info">
+                        <strong>Subsidy Available:</strong> Up to ₹40,000
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 0.5rem;">View
+                        Details</button>
+                </div>
+
+                <div class="equipment-card">
+                    <div class="equipment-icon">💧</div>
+                    <h3>Drip Irrigation</h3>
+                    <p class="desc">Water-efficient irrigation system</p>
+                    <div class="specs">
+                        <span class="spec-item">Efficiency: 90%+ water saving</span>
+                        <span class="spec-item">Cost: ₹80,000-1.2 Lakhs/hectare</span>
+                    </div>
+                    <div class="subsidy-info">
+                        <strong>Subsidy Available:</strong> 50% under PM-AMIDC
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 0.5rem;">View
+                        Details</button>
+                </div>
+
+                <div class="equipment-card">
+                    <div class="equipment-icon">🔄</div>
+                    <h3>Pump Set</h3>
+                    <p class="desc">For drawing water from wells/boreholes</p>
+                    <div class="specs">
+                        <span class="spec-item">Power: 0.5-3 HP</span>
+                        <span class="spec-item">Cost: ₹15,000-50,000</span>
+                    </div>
+                    <div class="subsidy-info">
+                        <strong>Subsidy Available:</strong> Up to 50% under PM-KUSUM
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 0.5rem;">View
+                        Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section irrigation-section">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-water text-saffron"></i> Irrigation Management
+                </h2>
+            </div>
+            <div class="irrigation-grid">
+                <div class="irrigation-card">
+                    <h3>Water Resources Status</h3>
+                    <div class="resource-status">
+                        <div class="resource-item">
+                            <span class="resource-name">Well Water Level</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%; background: #3498db;"></div>
+                            </div>
+                            <span class="resource-value">65% (32.5m available)</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">Borehole Status</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 45%; background: #e67e22;"></div>
+                            </div>
+                            <span class="resource-value">45% (Low - Recharge needed)</span>
+                        </div>
+                        <div class="resource-item">
+                            <span class="resource-name">Rain Water Harvesting</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 80%; background: #27ae60;"></div>
+                            </div>
+                            <span class="resource-value">80% (Tank capacity)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="irrigation-card">
+                    <h3>Irrigation Schedule</h3>
+                    <div class="schedule-list">
+                        <div class="schedule-item">
+                            <div class="schedule-crop">Rice Field 1</div>
+                            <div class="schedule-timing">Next watering: Tomorrow 6 AM</div>
+                            <div class="schedule-details">Duration: 4-5 hours | Interval: 7 days</div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-crop">Cotton Field 2</div>
+                            <div class="schedule-timing">Next watering: Feb 5</div>
+                            <div class="schedule-details">Duration: 3-4 hours | Interval: 10 days</div>
+                        </div>
+                        <div class="schedule-item">
+                            <div class="schedule-crop">Sugarcane Field 3</div>
+                            <div class="schedule-timing">Next watering: Feb 8</div>
+                            <div class="schedule-details">Duration: 6 hours | Interval: 14 days</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="irrigation-card">
+                    <h3>Water Conservation Tips</h3>
+                    <ul class="tips-list">
+                        <li><i class="fas fa-leaf"></i> Use drip irrigation to save 50% water</li>
+                        <li><i class="fas fa-leaf"></i> Mulching reduces water evaporation</li>
+                        <li><i class="fas fa-leaf"></i> Irrigate early morning or evening</li>
+                        <li><i class="fas fa-leaf"></i> Harvest rainwater during monsoon</li>
+                        <li><i class="fas fa-leaf"></i> Check soil moisture before watering</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section training-section">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap text-saffron"></i> Training & Knowledge Resources
+                </h2>
+            </div>
+            <div class="training-grid">
+                <div class="training-card">
+                    <div class="training-icon"><i class="fas fa-video"></i></div>
+                    <h3>Video Tutorials</h3>
+                    <p>Learn modern farming techniques</p>
+                    <div class="content-list">
+                        <div class="item">
+                            <span>✓</span> Organic Farming Methods (15 videos)
+                        </div>
+                        <div class="item">
+                            <span>✓</span> Crop Protection Guide (10 videos)
+                        </div>
+                        <div class="item">
+                            <span>✓</span> Soil & Water Management (12 videos)
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Watch Now</button>
+                </div>
+
+                <div class="training-card">
+                    <div class="training-icon"><i class="fas fa-book"></i></div>
+                    <h3>E-Books & Guides</h3>
+                    <p>Digital resources at your fingertips</p>
+                    <div class="content-list">
+                        <div class="item">
+                            <span>✓</span> Crop Production Manual (PDF)
+                        </div>
+                        <div class="item">
+                            <span>✓</span> Pest Identification Guide (PDF)
+                        </div>
+                        <div class="item">
+                            <span>✓</span> Soil Testing Handbook (PDF)
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Download</button>
+                </div>
+
+                <div class="training-card">
+                    <div class="training-icon"><i class="fas fa-microphone"></i></div>
+                    <h3>Live Webinars</h3>
+                    <p>Learn from agricultural experts</p>
+                    <div class="content-list">
+                        <div class="item">
+                            <span>✓</span> Every Sunday 3 PM
+                        </div>
+                        <div class="item">
+                            <span>✓</span> Topics: Seasonal farming tips
+                        </div>
+                        <div class="item">
+                            <span>✓</span> Q&A session included
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Register</button>
+                </div>
+
+                <div class="training-card">
+                    <div class="training-icon"><i class="fas fa-phone"></i></div>
+                    <h3>Expert Support</h3>
+                    <p>Direct assistance from agronomists</p>
+                    <div class="content-list">
+                        <div class="item">
+                            <span>✓</span> Free consultation calls
+                        </div>
+                        <div class="item">
+                            <span>✓</span> Crop-specific advice
+                        </div>
+                        <div class="item">
+                            <span>✓</span> Problem diagnosis & solutions
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-sm" style="width: 100%; margin-top: 1rem;">Book Call</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="dashboard-section community-section">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-users text-saffron"></i> Farmer Community & Forums
+                </h2>
+            </div>
+            <div class="community-grid">
+                <div class="community-card">
+                    <h3>Local Farmer Groups</h3>
+                    <div class="groups-list">
+                        <div class="group-item">
+                            <div class="group-name">Sugarcane Farmers Association</div>
+                            <div class="group-meta">
+                                <span><i class="fas fa-users"></i> 234 members</span>
+                                <span><i class="fas fa-comments"></i> Active</span>
+                            </div>
+                            <button class="btn btn-sm btn-secondary">Join</button>
+                        </div>
+                        <div class="group-item">
+                            <div class="group-name">Organic Farming Network</div>
+                            <div class="group-meta">
+                                <span><i class="fas fa-users"></i> 156 members</span>
+                                <span><i class="fas fa-comments"></i> Very Active</span>
+                            </div>
+                            <button class="btn btn-sm btn-secondary">Join</button>
+                        </div>
+                        <div class="group-item">
+                            <div class="group-name">Water Management Collective</div>
+                            <div class="group-meta">
+                                <span><i class="fas fa-users"></i> 89 members</span>
+                                <span><i class="fas fa-comments"></i> Active</span>
+                            </div>
+                            <button class="btn btn-sm btn-secondary">Join</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="community-card">
+                    <h3>Discussion Forum</h3>
+                    <div class="forum-threads">
+                        <div class="thread">
+                            <div class="thread-title">How to manage leaf rust in sugarcane?</div>
+                            <div class="thread-meta">
+                                <span><i class="fas fa-user"></i> Ramesh Kumar</span>
+                                <span><i class="fas fa-comment"></i> 12 replies</span>
+                            </div>
+                        </div>
+                        <div class="thread">
+                            <div class="thread-title">Best time to apply nitrogen fertilizer</div>
+                            <div class="thread-meta">
+                                <span><i class="fas fa-user"></i> Priya Sharma</span>
+                                <span><i class="fas fa-comment"></i> 8 replies</span>
+                            </div>
+                        </div>
+                        <div class="thread">
+                            <div class="thread-title">PM-KISAN payment status issue</div>
+                            <div class="thread-meta">
+                                <span><i class="fas fa-user"></i> Vikram Patel</span>
+                                <span><i class="fas fa-comment"></i> 5 replies</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" style="margin-top: 1rem;">View All
+                        Discussions</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Market Prices Section -->
+    <section class="dashboard-section market-prices-section" id="market">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title"><i class="fas fa-chart-line text-saffron"></i> Live Market Prices</h2>
+                <p class="section-subtitle">Current Mandi rates for your top crops</p>
+            </div>
+
+            <div class="market-grid" data-market-prices>
+                <div class="market-card">
+                    <div class="market-card-header">
+                        <span class="crop-tag">Wheat</span>
+                        <span class="mandi-location">Azadpur Mandi</span>
+                    </div>
+                    <div class="market-price-main">
+                        <span class="price-value">₹2,250</span>
+                        <span class="price-unit">/ Quintal</span>
+                    </div>
+                    <div class="market-price-trend up">
+                        <i class="fas fa-caret-up"></i> +₹15 (0.8%)
+                    </div>
+                </div>
+
+                <div class="market-card">
+                    <div class="market-card-header">
+                        <span class="crop-tag">Rice</span>
+                        <span class="mandi-location">Karnal Mandi</span>
+                    </div>
+                    <div class="market-price-main">
+                        <span class="price-value">₹3,500</span>
+                        <span class="price-unit">/ Quintal</span>
+                    </div>
+                    <div class="market-price-trend down">
+                        <i class="fas fa-caret-down"></i> -₹20 (0.6%)
+                    </div>
+                </div>
+
+                <div class="market-card">
+                    <div class="market-card-header">
+                        <span class="crop-tag">Cotton</span>
+                        <span class="mandi-location">Rajkot Mandi</span>
+                    </div>
+                    <div class="market-price-main">
+                        <span class="price-value">₹4,850</span>
+                        <span class="price-unit">/ Quintal</span>
+                    </div>
+                    <div class="market-price-trend up">
+                        <i class="fas fa-caret-up"></i> +₹50 (1.1%)
+                    </div>
+                </div>
+            </div>
+
+            <div class="market-footer">
+                <button class="btn btn-outline btn-small">View All Crops</button>
+                <span class="last-updated">Last Updated: 10 mins ago</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Forecast Section -->
+    <section class="dashboard-section weather-forecast-section" id="weather">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title"><i class="fas fa-cloud-sun text-saffron"></i> Weather Forecast</h2>
+                <p class="section-subtitle">Plan your farming activities with precise weather data</p>
+            </div>
+
+            <div class="weather-container-premium" data-weather-widget>
+                <div class="weather-current-card">
+                    <div class="weather-now-main">
+                        <div class="weather-temp-large">24°C</div>
+                        <div class="weather-desc-large">Partially Cloudy</div>
+                    </div>
+                    <div class="weather-details-grid">
+                        <div class="w-detail">
+                            <i class="fas fa-tint"></i>
+                            <span>65% Humidity</span>
+                        </div>
+                        <div class="w-detail">
+                            <i class="fas fa-wind"></i>
+                            <span>15 km/h Wind</span>
+                        </div>
+                        <div class="w-detail">
+                            <i class="fas fa-umbrella"></i>
+                            <span>10% Rain</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="weather-7day-forecast">
+                    <div class="forecast-day">
+                        <span class="f-day">Tue</span>
+                        <i class="fas fa-sun text-saffron"></i>
+                        <span class="f-temp">26°c</span>
+                    </div>
+                    <div class="forecast-day">
+                        <span class="f-day">Wed</span>
+                        <i class="fas fa-cloud-sun text-saffron"></i>
+                        <span class="f-temp">25°c</span>
+                    </div>
+                    <div class="forecast-day">
+                        <span class="f-day">Thu</span>
+                        <i class="fas fa-cloud-rain text-saffron"></i>
+                        <span class="f-temp">22°c</span>
+                    </div>
+                    <div class="forecast-day">
+                        <span class="f-day">Fri</span>
+                        <i class="fas fa-cloud text-saffron"></i>
+                        <span class="f-temp">23°c</span>
+                    </div>
+                    <div class="forecast-day">
+                        <span class="f-day">Sat</span>
+                        <i class="fas fa-sun text-saffron"></i>
+                        <span class="f-temp">27°c</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agricultural Analytics -->
+    <section class="dashboard-section analytics-farm-section">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line text-saffron"></i> Farm Analytics & Performance
+                </h2>
+            </div>
+            <div class="farm-analytics-grid">
+                <div class="analytics-card">
+                    <h3>Yield Performance</h3>
+                    <div style="padding: 1rem;">
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Rice (Last 3 years)</span>
+                                <span style="font-weight: 600;">4.2 T/Ha</span>
+                            </div>
+                            <div style="background: #f0f0f0; height: 12px; border-radius: 6px; overflow: hidden;">
+                                <div
+                                    style="background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%); height: 100%; width: 70%;">
+                                </div>
+                            </div>
+                            <small style="color: #666;">↗️ 8% improvement</small>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Sugarcane (Last 3 years)</span>
+                                <span style="font-weight: 600;">85 T/Ha</span>
+                            </div>
+                            <div style="background: #f0f0f0; height: 12px; border-radius: 6px; overflow: hidden;">
+                                <div
+                                    style="background: linear-gradient(90deg, #27ae60 0%, #2ecc71 100%); height: 100%; width: 65%;">
+                                </div>
+                            </div>
+                            <small style="color: #666;">↗️ 5% improvement</small>
+                        </div>
+                        <div style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <span>Cotton (Last 3 years)</span>
+                                <span style="font-weight: 600;">2.1 T/Ha</span>
+                            </div>
+                            <div style="background: #f0f0f0; height: 12px; border-radius: 6px; overflow: hidden;">
+                                <div
+                                    style="background: linear-gradient(90deg, #e67e22 0%, #f39c12 100%); height: 100%; width: 55%;">
+                                </div>
+                            </div>
+                            <small style="color: #e67e22;">↘️ 3% decline</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Expense Tracking</h3>
+                    <div style="padding: 1rem;">
+                        <div class="expense-item">
+                            <span>Seeds & Fertilizers</span>
+                            <span style="font-weight: 600; color: #3498db;">₹45,000</span>
+                        </div>
+                        <div class="expense-item">
+                            <span>Irrigation & Water</span>
+                            <span style="font-weight: 600; color: #3498db;">₹12,000</span>
+                        </div>
+                        <div class="expense-item">
+                            <span>Pesticides & Care</span>
+                            <span style="font-weight: 600; color: #3498db;">₹8,500</span>
+                        </div>
+                        <div class="expense-item">
+                            <span>Labour & Equipment</span>
+                            <span style="font-weight: 600; color: #3498db;">₹25,000</span>
+                        </div>
+                        <div style="border-top: 2px solid #ecf0f1; padding-top: 1rem; margin-top: 1rem;">
+                            <div class="expense-item">
+                                <span style="font-weight: 600;">Total Expenses</span>
+                                <span style="font-weight: 600; color: #e74c3c; font-size: 1.1rem;">₹90,500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-card">
+                    <h3>Revenue & Profit</h3>
+                    <div style="padding: 1rem;">
+                        <div class="revenue-item">
+                            <span>Rice Sales</span>
+                            <span style="font-weight: 600; color: #27ae60;">₹85,000</span>
+                        </div>
+                        <div class="revenue-item">
+                            <span>Sugarcane Sales</span>
+                            <span style="font-weight: 600; color: #27ae60;">₹125,000</span>
+                        </div>
+                        <div class="revenue-item">
+                            <span>Cotton Sales</span>
+                            <span style="font-weight: 600; color: #27ae60;">₹45,000</span>
+                        </div>
+                        <div style="border-top: 2px solid #ecf0f1; padding-top: 1rem; margin-top: 1rem;">
+                            <div class="revenue-item">
+                                <span style="font-weight: 600;">Total Revenue</span>
+                                <span style="font-weight: 600; color: #27ae60; font-size: 1.1rem;">₹255,000</span>
+                            </div>
+                            <div class="revenue-item" style="margin-top: 0.5rem;">
+                                <span style="font-weight: 600;">Net Profit</span>
+                                <span style="font-weight: 600; color: #27ae60; font-size: 1.2rem;">₹164,500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farmer Success Stories -->
+    <section class="dashboard-section success-stories-section">
+        <div class="container">
+            <div class="section-header-dashboard">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i> Success Stories
+                </h2>
+                <p class="section-subtitle">Real impact on farmers' lives across the country</p>
+            </div>
+            <div class="stories-slider">
+                <div class="stories-track">
+                    <!-- Original Set -->
+                    <div class="story-card">
+                        <div class="story-author">
+                            <div
+                                style="width: 50px; height: 50px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                RS</div>
+                            <div class="author-info" style="margin-left: 1rem;">
+                                <h4>Rajesh Singh</h4>
+                                <p>Harvested 20% more Wheat</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"Using the Soil Health Card recommendations, I saved ₹5,000 on
+                            fertilizers
+                            this season and saw a significant yield increase."</p>
+                        <div class="story-meta"
+                            style="display: flex; justify-content: space-between; margin-top: auto; font-size: 0.85rem; color: #64748b;">
+                            <span><i class="fas fa-check-circle"></i> Verified Farmer</span>
+                            <span>Feb 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-author">
+                            <div
+                                style="width: 50px; height: 50px; background: #f43f5e; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                MK</div>
+                            <div class="author-info" style="margin-left: 1rem;">
+                                <h4>Meena Kumari</h4>
+                                <p>Organic Farming Success</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"The crop recommendation tool helped me transition to organic farming.
+                            My
+                            produce now fetches a 30% premium in the market!"</p>
+                        <div class="story-meta"
+                            style="display: flex; justify-content: space-between; margin-top: auto; font-size: 0.85rem; color: #64748b;">
+                            <span><i class="fas fa-check-circle"></i> Verified Farmer</span>
+                            <span>Jan 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-author">
+                            <div
+                                style="width: 50px; height: 50px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                AY</div>
+                            <div class="author-info" style="margin-left: 1rem;">
+                                <h4>Amit Yadav</h4>
+                                <p>Drip Irrigation Impact</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"Applied for the Micro-Irrigation subsidy through JansAarthi. My water
+                            usage is down by 40% and crop quality is better than ever."</p>
+                        <div class="story-meta"
+                            style="display: flex; justify-content: space-between; margin-top: auto; font-size: 0.85rem; color: #64748b;">
+                            <span><i class="fas fa-check-circle"></i> Verified Farmer</span>
+                            <span>Dec 2025</span>
+                        </div>
+                    </div>
+
+                    <!-- Duplicated Set for Loop -->
+                    <div class="story-card">
+                        <div class="story-author">
+                            <div
+                                style="width: 50px; height: 50px; background: #6366f1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                RS</div>
+                            <div class="author-info" style="margin-left: 1rem;">
+                                <h4>Rajesh Singh</h4>
+                                <p>Harvested 20% more Wheat</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"Using the Soil Health Card recommendations, I saved ₹5,000 on
+                            fertilizers
+                            this season and saw a significant yield increase."</p>
+                        <div class="story-meta"
+                            style="display: flex; justify-content: space-between; margin-top: auto; font-size: 0.85rem; color: #64748b;">
+                            <span><i class="fas fa-check-circle"></i> Verified Farmer</span>
+                            <span>Feb 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-author">
+                            <div
+                                style="width: 50px; height: 50px; background: #f43f5e; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                MK</div>
+                            <div class="author-info" style="margin-left: 1rem;">
+                                <h4>Meena Kumari</h4>
+                                <p>Organic Farming Success</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"The crop recommendation tool helped me transition to organic farming.
+                            My
+                            produce now fetches a 30% premium in the market!"</p>
+                        <div class="story-meta"
+                            style="display: flex; justify-content: space-between; margin-top: auto; font-size: 0.85rem; color: #64748b;">
+                            <span><i class="fas fa-check-circle"></i> Verified Farmer</span>
+                            <span>Jan 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-author">
+                            <div
+                                style="width: 50px; height: 50px; background: #10b981; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                AY</div>
+                            <div class="author-info" style="margin-left: 1rem;">
+                                <h4>Amit Yadav</h4>
+                                <p>Drip Irrigation Impact</p>
+                            </div>
+                        </div>
+                        <p class="story-text">"Applied for the Micro-Irrigation subsidy through JansAarthi. My water
+                            usage is down by 40% and crop quality is better than ever."</p>
+                        <div class="story-meta"
+                            style="display: flex; justify-content: space-between; margin-top: auto; font-size: 0.85rem; color: #64748b;">
+                            <span><i class="fas fa-check-circle"></i> Verified Farmer</span>
+                            <span>Dec 2025</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Assistant CTA -->
+    <section class="ai-assistant-section">
+        <div class="container">
+            <div class="ai-assistant-card">
+                <div class="ai-assistant-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <div class="ai-assistant-content">
+                    <h3 class="ai-assistant-title">Need Help?</h3>
+                    <p class="ai-assistant-text">Our AI assistant can help you in English with schemes, crop
+                        recommendations, and weather information. Ask about schemes, crop advice, or local weather.
+                    </p>
+                </div>
+                <button class="btn btn-primary btn-large">Talk in English</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer dashboard-footer">
+        <div class="container">
+            <div class="footer-simple">
+                <p>&copy; 2026 JansAarthi. Supporting farmers across India.</p>
+                <div class="footer-links-simple">
+                    <a href="index.html">Home</a>
+                    <a href="#">Help</a>
+                    <a href="#"> Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="knowledge.js"></script>
+    <script type="module" src="jan-saarthi-core.js"></script>
+    <script src="translations.js"></script>
+
+    <!-- AWS Configuration -->
+    <script src="aws-config.js"></script>
+
+    <!-- AWS Services -->
+    <script src="services/translate-service.js"></script>
+    <script src="services/polly-service.js"></script>
+    <script src="services/lex-service.js"></script>
+    <script src="services/rekognition-service.js"></script>
+    <script src="services/dynamodb-service.js"></script>
+
+    <!-- Demo Mode & Features -->
+    <!-- Master Visuals Engine -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tiltElements = document.querySelectorAll('.card-3d-tilt, .glass-card');
+            document.addEventListener('mousemove', (e) => {
+                const { clientX, clientY } = e;
+                tiltElements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    const elCenterX = rect.left + rect.width / 2;
+                    const elCenterY = rect.top + rect.height / 2;
+                    const rotateX = (clientY - elCenterY) / 50;
+                    const rotateY = (elCenterX - clientX) / 50;
+                    el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+                });
+            });
+        });
+    </script>
+    <script src="script.js?v=5"></script>
+    <script src="data.js"></script>
+    <script src="demo-mode.js"></script>
+    <script src="gamification.js"></script>
+    <script src="dark-mode.js"></script>
+
+    <!-- Advanced Hackathon Features (Phase 1-2) -->
+    <script src="services/realtime-matcher.js"></script>
+    <script src="services/location-service.js"></script>
+    <script src="components/scheme-compare.js"></script>
+    <script src="services/ml-predictor.js"></script>
+
+    <!-- Advanced Hackathon Features (Phase 3-5) -->
+    <script src="services/gov-api-service.js"></script>
+    <script src="services/blockchain-service.js"></script>
+    <script src="services/notification-scheduler.js"></script>
+    <script src="services/collaboration-service.js"></script>
+    <script src="services/success-stories.js"></script>
+    <script src="services/ar-scanner.js"></script>
+    <script src="services/video-player.js"></script>
+
+    <!-- Initialize Advanced Features -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✨ Initializing advanced hackathon features...');
+            if (document.getElementById('income')) {
+                setTimeout(() => {
+                    window.realtimeMatcher?.displayInSidebar('realtimeMatches');
+                }, 1000);
+            }
+            window.govApiService?.syncDashboard();
+            window.collaborationService?.showCollabWidget();
+        });
+    </script>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/service-worker.js')
+                .then(reg => console.log('✅ PWA registered'))
+                .catch(err => console.error('❌ SW registration failed', err));
+        }
+    </script>
+    <script src="premium-ui-logic.js"></script>
+</body>
+
+</html>

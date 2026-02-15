@@ -1,0 +1,670 @@
+/* 
+ * JansAarthi - Job Seeker Dashboard Professional CSS Overhaul
+ * Theme: Professional Growth, Opportunity, Energy
+ * Palette: Amber/Gold, Crisp White, Soft Slate
+ */
+
+:root {
+    --job-primary: #b45309;
+    /* Amber 700 */
+    --job-primary-light: #f59e0b;
+    /* Amber 500 */
+    --job-primary-subtle: #fffbeb;
+    /* Amber 50 */
+    --job-white: #ffffff;
+    --job-bg: #f8fafc;
+    --job-text: #0f172a;
+    --job-text-muted: #64748b;
+    --job-border: #e2e8f0;
+    --job-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --job-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Base Body Styles */
+body.jobseeker-dashboard {
+    background-color: var(--job-bg);
+    color: var(--job-text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.6;
+}
+
+/* Sidebar/Navigation Redesign */
+.dashboard-nav {
+    background: var(--job-white);
+    border-bottom: 1px solid var(--job-border);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.nav-link {
+    color: var(--job-text-muted);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--job-primary);
+}
+
+/* Hero Section - Clean & Informative */
+.dashboard-hero {
+    background: var(--job-white);
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--job-border);
+    margin-bottom: 2rem;
+}
+
+.dashboard-hero-split {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    min-height: 500px;
+}
+
+.dashboard-hero-image {
+    flex: 1;
+    border-radius: 2rem;
+    overflow: hidden;
+    box-shadow: var(--job-shadow-hover);
+    height: 500px;
+}
+
+.hero-dashboard-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dashboard-hero-content {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Container Utility */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.dashboard-hero-title {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--job-text);
+}
+
+.dashboard-hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--job-text-muted);
+    margin-bottom: 2rem;
+    max-width: 600px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--job-primary-subtle);
+    color: var(--job-primary);
+    padding: 0.5rem 1.25rem;
+    border-radius: 2rem;
+    font-weight: 700;
+    font-size: 0.875rem;
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-quick-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 2rem;
+}
+
+.quick-stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--job-primary);
+    display: block;
+}
+
+.quick-stat-label {
+    font-size: 0.875rem;
+    color: var(--job-text-muted);
+    font-weight: 600;
+}
+
+.user-profile-summary {
+    background: var(--job-primary-subtle) !important;
+    border: 1px solid var(--job-primary-light) !important;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+
+/* Generic Card Container (Used for all sections) */
+.dashboard-section {
+    padding: 5rem 0;
+}
+
+.govt-jobs-section,
+.private-jobs-section,
+.entrepreneur-section,
+.skill-courses-section {
+    padding: 3rem 0;
+}
+
+.section-header-dashboard {
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--job-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.section-subtitle {
+    color: var(--job-text-muted);
+    margin-top: 0.5rem;
+    text-align: center;
+}
+
+/* Card Styling - The "Professional" Look */
+.job-item,
+.job-card,
+.job-card-compact,
+.scheme-card,
+.skill-card {
+    background: var(--job-white);
+    border: 1px solid var(--job-border);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: var(--job-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.job-item:hover,
+.job-card:hover,
+.scheme-card:hover,
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--job-shadow-hover);
+    border-color: var(--job-primary-light);
+}
+
+/* Custom Job Seeker Specifics */
+.job-color {
+    color: var(--job-primary);
+}
+
+.job-bg {
+    background-color: var(--job-primary);
+    color: var(--job-white);
+}
+
+.qa-icon-wrap {
+    background: var(--job-primary-subtle);
+    color: var(--job-primary);
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Quick Actions Grid Parity */
+.quick-actions-grid-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 4rem;
+}
+
+.quick-action-card-new {
+    background: var(--job-white);
+    border: 1px solid var(--job-border);
+    border-radius: 1.25rem;
+    padding: 2.5rem 2rem;
+    box-shadow: var(--job-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.quick-action-card-new:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--job-shadow-hover);
+    border-color: var(--job-primary-light);
+}
+
+.quick-action-card-new h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--job-text);
+}
+
+.quick-action-card-new p {
+    color: var(--job-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+    /* Ensures buttons align even with different text lengths */
+}
+
+/* Standardized Grids and Stacks for Parity */
+.jobs-stack,
+.courses-stack,
+.builder-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    margin-top: 1.5rem;
+}
+
+.jobs-grid,
+.jobs-grid-compact,
+.schemes-grid,
+.skills-grid,
+.courses-grid,
+.builder-grid,
+.prep-grid,
+.network-grid,
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    margin-top: 1.5rem;
+}
+
+/* Course, Builder, Alert and Story Card Styling */
+.course-card,
+.builder-card,
+.pref-card {
+    background-color: #fffbef !important;
+    /* Rich Creamy Background */
+    border: 2px solid #fde68a !important;
+    /* Stronger Amber Border */
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.course-card:hover,
+.builder-card:hover,
+.pref-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04) !important;
+    border-color: #fbbf24 !important;
+}
+
+/* Success Story Specific Styling (Attractive Pastels) */
+.story-card {
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.story-card:nth-child(3n+1) {
+    background: #eef2ff !important;
+    border-top: 5px solid #6366f1 !important;
+}
+
+/* Indigo */
+.story-card:nth-child(3n+2) {
+    background: #fff1f2 !important;
+    border-top: 5px solid #f43f5e !important;
+}
+
+/* Rose */
+.story-card:nth-child(3n+3) {
+    background: #ecfdf5 !important;
+    border-top: 5px solid #10b981 !important;
+}
+
+/* Emerald */
+
+.story-card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* Success Stories Infinite Ribbon */
+.stories-slider {
+    width: 100%;
+    overflow: hidden;
+    /* Hide scrollbar, act as a window */
+    padding: 2rem 0;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    /* Fade edges */
+}
+
+.stories-track {
+    display: flex;
+    width: max-content;
+    /* Critical for continuous flow */
+    gap: 2rem;
+    animation: scroll-ribbon 40s linear infinite;
+}
+
+.stories-track:hover {
+    animation-play-state: paused;
+}
+
+.stories-track .story-card {
+    width: 400px;
+    flex-shrink: 0;
+}
+
+@keyframes scroll-ribbon {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-400px * 3 - 2rem * 3));
+    }
+
+    /* Move by width of unique cards + gaps */
+}
+
+.course-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--job-text-muted);
+}
+
+/* Specific compact grid adjustment */
+.jobs-grid-compact {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Card Internal Alignment */
+.job-item,
+.job-card,
+.scheme-card,
+.skill-card,
+.course-card,
+.prep-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Application Tracker Styling */
+.tracker-item {
+    background-color: #fffbef !important;
+    /* Rich Creamy Background */
+    border: 2px solid #fde68a !important;
+    /* Stronger Amber Border */
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.tracker-item-bg-accent {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 150px;
+    background: linear-gradient(90deg, transparent, var(--job-primary-subtle));
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.tracker-item:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--job-shadow-hover);
+    border-color: var(--job-primary-light);
+}
+
+.tracker-item.status-interview {
+    border-left: 5px solid #3b82f6;
+}
+
+/* Blue */
+.tracker-item.status-under-review {
+    border-left: 5px solid #f59e0b;
+}
+
+/* Amber */
+.tracker-item.status-applied {
+    border-left: 5px solid #10b981;
+}
+
+/* Green */
+
+.tracker-timeline {
+    display: flex;
+    gap: 1.5rem;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.timeline-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0.5;
+}
+
+.timeline-stage.completed,
+.timeline-stage.active {
+    opacity: 1;
+}
+
+.stage-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.stage-date {
+    font-size: 0.75rem;
+    color: var(--job-text-muted);
+}
+
+/* Career Roadmap Card Interface */
+.roadmap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    position: relative;
+    padding-top: 1rem;
+}
+
+.roadmap-card {
+    background: var(--job-white);
+    border: 1px solid var(--job-border);
+    border-radius: 1.5rem;
+    padding: 2.5rem 2rem;
+    position: relative;
+    box-shadow: var(--job-shadow);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.roadmap-card.active {
+    border-color: var(--job-primary);
+    background: var(--job-primary-subtle);
+    transform: scale(1.02);
+    box-shadow: var(--job-shadow-hover);
+    z-index: 2;
+}
+
+.roadmap-card.completed {
+    border-color: #10b981;
+    /* Green for completion */
+    opacity: 0.9;
+}
+
+.roadmap-step-badge {
+    position: absolute;
+    top: -1.25rem;
+    left: 2rem;
+    background: var(--job-primary);
+    color: white;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(180, 83, 9, 0.3);
+}
+
+.roadmap-card.completed .roadmap-step-badge {
+    background: #10b981;
+}
+
+.roadmap-card h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    margin-top: 0.5rem;
+    color: var(--job-text);
+}
+
+.roadmap-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    flex-grow: 1;
+}
+
+.roadmap-card li {
+    font-size: 0.9rem;
+    color: var(--job-text-muted);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.roadmap-card li i {
+    font-size: 0.8rem;
+}
+
+.roadmap-card.completed li i {
+    color: #10b981;
+}
+
+/* Utilities */
+.btn-primary {
+    background-color: var(--job-primary);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #92400e;
+    transform: scale(1.02);
+}
+
+.btn-outline {
+    border: 2px solid var(--job-primary);
+    color: var(--job-primary);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--job-primary-subtle);
+}
+
+/* Button Alignment Fixes */
+.quick-action-card-new,
+.job-card,
+.scheme-card,
+.skill-card,
+.course-card,
+.roadmap-card {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.quick-action-card-new button,
+.job-card button,
+.scheme-card button,
+.skill-card button,
+.course-card button,
+.roadmap-card button {
+    margin-top: auto !important;
+    /* Forces button to the bottom */
+}
+
+.btn-xs,
+.btn-small {
+    width: 100%;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-hero {
+        padding: 2rem 0;
+    }
+
+    .dashboard-section {
+        padding: 2rem 0;
+    }
+}

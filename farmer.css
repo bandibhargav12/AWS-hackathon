@@ -1,0 +1,1098 @@
+/* 
+ * JansAarthi - Farmer Dashboard Professional CSS Overhaul
+ * Theme: Premium Agriculture, Minimalist, High Trust
+ * Palette: Forest Green, Crisp White, Soft Slate
+ */
+
+:root {
+    --farmer-primary: #ea580c;
+    /* Saffron */
+    --farmer-primary-light: #fb923c;
+    --farmer-primary-subtle: #fff7ed;
+    --farmer-secondary: #1e3a8a;
+    /* Dark Blue */
+    --farmer-accent: #16a34a;
+    /* Green */
+    --farmer-white: #ffffff;
+    --farmer-bg: #f8fafc;
+    --farmer-text: #0f172a;
+    --farmer-text-muted: #64748b;
+    --farmer-border: #e2e8f0;
+    --farmer-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --farmer-shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Base Body Styles */
+body.farmer-dashboard {
+    background-color: var(--farmer-bg);
+    color: var(--farmer-text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.6;
+}
+
+/* Sidebar/Navigation Redesign */
+/* Sidebar/Navigation Redesign */
+.dashboard-nav {
+    background: var(--farmer-white);
+    border-bottom: 1px solid var(--farmer-border);
+    padding: 0.75rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+}
+
+.nav-link {
+    color: var(--farmer-text-muted);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--farmer-primary);
+    background: var(--farmer-primary-subtle);
+}
+
+/* Hero Section - Clean & Informative */
+.dashboard-hero {
+    background: var(--farmer-white);
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--farmer-border);
+    margin-bottom: 2rem;
+}
+
+.user-profile-summary {
+    background: var(--farmer-primary-subtle) !important;
+    border: 1px solid var(--farmer-primary-light) !important;
+    border-radius: 1rem;
+}
+
+/* Generic Card Container (Used for all sections) */
+.dashboard-section {
+    padding: 4rem 0;
+}
+
+.section-header-dashboard {
+    margin-bottom: 2.5rem;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--farmer-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.section-subtitle {
+    color: var(--farmer-text-muted);
+    margin-top: 0.5rem;
+}
+
+/* Standardized Grids and Stacks */
+.farmer-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.schemes-grid,
+.market-grid,
+.farm-analytics-grid,
+.quick-actions-grid-premium {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+/* Card Styling - Original Look Restored */
+.scheme-card,
+.crop-card,
+.market-card,
+.analytics-card,
+.quick-action-card-new {
+    background: var(--farmer-white);
+    border: 1px solid var(--farmer-border);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    box-shadow: var(--farmer-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scheme-card:hover,
+.crop-card:hover,
+.market-card:hover,
+.analytics-card:hover,
+.quick-action-card-new:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--farmer-shadow-hover);
+    border-color: var(--farmer-primary-light);
+}
+
+/* Success Story Specific Styling (Attractive Pastels) */
+.story-card {
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+}
+
+.story-card:nth-child(3n+1) {
+    background: #eef2ff !important;
+    border-top: 5px solid #6366f1 !important;
+}
+
+/* Indigo */
+.story-card:nth-child(3n+2) {
+    background: #fff1f2 !important;
+    border-top: 5px solid #f43f5e !important;
+}
+
+/* Rose */
+.story-card:nth-child(3n+3) {
+    background: #ecfdf5 !important;
+    border-top: 5px solid #10b981 !important;
+}
+
+/* Emerald */
+
+.story-card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* Success Stories Infinite Ribbon */
+.stories-slider {
+    width: 100%;
+    overflow: hidden;
+    padding: 2rem 0;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.stories-track {
+    display: flex;
+    width: max-content;
+    gap: 2rem;
+    animation: scroll-ribbon 40s linear infinite;
+}
+
+.stories-track:hover {
+    animation-play-state: paused;
+}
+
+.stories-track .story-card {
+    width: 400px;
+    flex-shrink: 0;
+}
+
+@keyframes scroll-ribbon {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(calc(-400px * 3 - 2rem * 3));
+    }
+}
+
+/* Market Prices Refinement */
+.crop-tag {
+    background: var(--farmer-primary);
+    color: var(--farmer-white);
+    padding: 0.35rem 1rem;
+    border-radius: 2rem;
+    font-weight: 700;
+}
+
+/* Weather Container Restored */
+.weather-container-premium {
+    background: var(--farmer-white);
+    border: 1px solid var(--farmer-border);
+    padding: 2.5rem;
+    border-radius: 2rem;
+    box-shadow: var(--farmer-shadow);
+}
+
+.forecast-day {
+    background: var(--farmer-bg);
+    border: 1px solid var(--farmer-border);
+    border-radius: 1.25rem;
+}
+
+/* Utilities */
+.btn-primary {
+    background-color: var(--farmer-primary);
+    border: none;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #166534;
+    transform: scale(1.02);
+}
+
+.btn-outline {
+    border: 2px solid var(--farmer-primary);
+    color: var(--farmer-primary);
+    border-radius: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 700;
+}
+
+.btn-outline:hover {
+    background: var(--farmer-primary-subtle);
+}
+
+/* Responsive Fixes */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-hero {
+        padding: 2rem 0;
+    }
+
+    .dashboard-section {
+        padding: 2rem 0;
+    }
+
+    .stories-track .story-card {
+        width: 300px;
+    }
+
+    /* Language dropdown responsive adjustments */
+    .dropdown-lang {
+        width: 100%;
+        margin-left: 0;
+        margin-top: 0.5rem;
+    }
+
+    .lang-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Language Dropdown Styling */
+.dropdown-lang {
+    position: relative;
+    margin-left: 0.5rem;
+    z-index: 1005;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.lang-btn {
+    background: rgba(21, 128, 61, 0.1) !important;
+    border: 1.5px solid var(--farmer-primary) !important;
+    color: var(--farmer-primary) !important;
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 2rem !important;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.lang-btn:hover {
+    background: var(--farmer-primary);
+    color: var(--farmer-white);
+    border-color: var(--farmer-primary);
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.3);
+}
+
+.lang-dropdown {
+    position: absolute;
+    top: 120%;
+    right: 0;
+    background: var(--farmer-white);
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    min-width: 180px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.2s ease;
+    z-index: 1000;
+    overflow: hidden;
+    border: 1px solid var(--farmer-border);
+}
+
+.lang-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.lang-option {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    color: var(--farmer-text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.lang-option:hover {
+    background: var(--farmer-primary-subtle);
+    color: var(--farmer-primary);
+}
+
+.lang-option.active {
+    background: var(--farmer-primary-subtle);
+    color: var(--farmer-primary);
+    font-weight: 700;
+}
+
+/* =========================================
+   Soil Management Section Styling (Premium)
+   ========================================= */
+
+.farmer-dashboard .soil-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.farmer-dashboard .soil-card {
+    background: #ffffff;
+    /* Force white background */
+    border: 1px solid #cbd5e1;
+    /* Darker border for visibility */
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    /* Stronger shadow */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.farmer-dashboard .soil-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--farmer-primary);
+    /* Top accent bar */
+}
+
+.farmer-dashboard .soil-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: var(--farmer-primary);
+}
+
+.soil-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--farmer-bg);
+    padding-bottom: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.soil-header h3 {
+    font-size: 1.25rem;
+    color: var(--farmer-secondary);
+    margin: 0;
+}
+
+.status-badge {
+    padding: 0.35rem 0.85rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-badge.active {
+    background: #f0fdf4;
+    color: var(--farmer-accent);
+    border: 1px solid var(--farmer-accent);
+}
+
+.soil-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background: var(--farmer-bg);
+    border-radius: 0.75rem;
+    transition: background 0.2s;
+}
+
+.info-row:hover {
+    background: #f1f5f9;
+}
+
+.info-row .label {
+    color: var(--farmer-text-muted);
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.info-row .value {
+    color: var(--farmer-text);
+    font-weight: 700;
+}
+
+/* Nutrient Bars */
+.nutrient-item {
+    margin-bottom: 1.25rem;
+}
+
+.nutrient-item:last-child {
+    margin-bottom: 0;
+}
+
+.nutrient-name {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--farmer-text);
+}
+
+.nutrient-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.nutrient-bar>div {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 1s ease-in-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.nutrient-bar>div::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent);
+    background-size: 20px 20px;
+    animation: move-stripes 1s linear infinite;
+}
+
+@keyframes move-stripes {
+    0% {
+        background-position: 0 0;
+    }
+
+    100% {
+        background-position: 20px 20px;
+    }
+}
+
+.nutrient-value {
+    font-size: 0.85rem;
+    color: var(--farmer-text-muted);
+    font-style: italic;
+}
+
+/* Tips List */
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.tips-list li {
+    position: relative;
+    padding-left: 2rem;
+    color: var(--farmer-text);
+    line-height: 1.5;
+}
+
+.tips-list li i {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    color: var(--farmer-accent);
+    font-size: 1.1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .soil-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .soil-card {
+        padding: 1.5rem;
+    }
+}
+
+/* =========================================
+   Pest Management Section Styling (Premium)
+   ========================================= */
+
+.pest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.pest-card {
+    background: var(--farmer-white);
+    border: 1px solid var(--farmer-border);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: var(--farmer-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.pest-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--farmer-shadow-hover);
+    border-color: var(--farmer-primary-light);
+}
+
+.pest-header {
+    margin-bottom: 0.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--farmer-bg);
+}
+
+.pest-header h3 {
+    font-size: 1.25rem;
+    color: var(--farmer-text);
+    margin: 0;
+}
+
+/* Pest Items */
+.pest-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.pest-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--farmer-bg);
+    border-radius: 1rem;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+    align-items: flex-start;
+}
+
+.pest-item:hover {
+    background: #fff;
+    border-color: var(--farmer-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.pest-icon {
+    font-size: 2rem;
+    background: var(--white-pure);
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0;
+}
+
+.pest-info {
+    flex: 1;
+}
+
+.pest-info h4 {
+    margin: 0 0 0.25rem 0;
+    color: var(--farmer-text);
+    font-size: 1rem;
+}
+
+.pest-info p {
+    font-size: 0.85rem;
+    color: var(--farmer-text-muted);
+    margin: 0 0 0.5rem 0;
+}
+
+.control-method {
+    font-size: 0.85rem;
+    background: rgba(239, 68, 68, 0.1);
+    color: #b91c1c;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    display: inline-block;
+}
+
+.btn-secondary {
+    background: var(--farmer-white);
+    border: 1px solid var(--farmer-border);
+    color: var(--farmer-text);
+}
+
+.btn-secondary:hover {
+    background: var(--farmer-bg);
+    border-color: var(--farmer-text-muted);
+}
+
+/* Disease Alerts */
+.disease-alerts {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.disease-alert {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 1rem;
+    border-left: 4px solid;
+    background: #fff;
+}
+
+.disease-alert .alert-badge {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.disease-alert h4 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1rem;
+}
+
+.disease-alert p {
+    font-size: 0.9rem;
+    margin: 0 0 0.5rem 0;
+    color: var(--farmer-text-muted);
+}
+
+.timestamp {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    display: block;
+}
+
+/* Alert Types */
+.disease-alert.warning {
+    background: #fff7ed;
+    border-color: #f97316;
+}
+
+.disease-alert.warning h4 {
+    color: #c2410c;
+}
+
+.disease-alert.warning .alert-badge {
+    color: #f97316;
+}
+
+.disease-alert.info {
+    background: #eff6ff;
+    border-color: #3b82f6;
+}
+
+.disease-alert.info h4 {
+    color: #1d4ed8;
+}
+
+.disease-alert.info .alert-badge {
+    color: #3b82f6;
+}
+
+.disease-alert.success {
+    background: #f0fdf4;
+    border-color: #22c55e;
+}
+
+.disease-alert.success h4 {
+    color: #15803d;
+}
+
+.disease-alert.success .alert-badge {
+    color: #22c55e;
+}
+
+/* Organic Methods */
+.organic-methods {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.organic-methods li {
+    position: relative;
+    padding-left: 1.5rem;
+    color: var(--farmer-text);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.organic-methods li::before {
+    content: '•';
+    color: var(--farmer-primary);
+    font-size: 1.5rem;
+    position: absolute;
+    left: 0;
+    top: -0.25rem;
+}
+
+.organic-methods strong {
+    color: var(--farmer-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+    .pest-grid,
+    .irrigation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .soil-card,
+    .pest-card,
+    .irrigation-card {
+        padding: 1.5rem;
+    }
+}
+
+/* =========================================
+   Irrigation Management Section Styling
+   ========================================= */
+
+.irrigation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.irrigation-card {
+    background: var(--farmer-white);
+    border: 1px solid var(--farmer-border);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: var(--farmer-shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.irrigation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--farmer-shadow-hover);
+    border-color: var(--farmer-primary-light);
+}
+
+.irrigation-card h3 {
+    font-size: 1.25rem;
+    color: var(--farmer-text);
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--farmer-bg);
+}
+
+.resource-item {
+    margin-bottom: 1.25rem;
+}
+
+.resource-name {
+    display: block;
+    font-weight: 600;
+    color: var(--farmer-text);
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.resource-value {
+    font-size: 0.85rem;
+    color: var(--farmer-text-muted);
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--farmer-border);
+}
+
+.schedule-item {
+    position: relative;
+}
+
+.schedule-item::before {
+    content: '';
+    position: absolute;
+    left: -1.95rem;
+    top: 0.25rem;
+    width: 1rem;
+    height: 1rem;
+    background: var(--farmer-white);
+    border: 3px solid var(--farmer-primary);
+    border-radius: 50%;
+}
+
+.schedule-crop {
+    font-weight: 700;
+    color: var(--farmer-text);
+}
+
+.schedule-timing {
+    color: var(--farmer-primary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin: 0.25rem 0;
+}
+
+.schedule-details {
+    font-size: 0.85rem;
+    color: var(--farmer-text-muted);
+}
+
+/* =========================================
+   Training & Knowledge Section Styling
+   ========================================= */
+
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.training-card {
+    background: var(--farmer-white);
+    border: 1px solid var(--farmer-border);
+    border-radius: 1.25rem;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.training-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--farmer-shadow-hover);
+}
+
+.training-icon {
+    width: 4rem;
+    height: 4rem;
+    background: var(--farmer-primary-subtle);
+    color: var(--farmer-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.training-card h3 {
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem 0;
+    color: var(--farmer-text);
+}
+
+.training-card p {
+    color: var(--farmer-text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.content-list {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 1.5rem;
+    flex: 1;
+}
+
+.content-list .item {
+    font-size: 0.9rem;
+    color: var(--farmer-text);
+    margin-bottom: 0.75rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.content-list .item span {
+    color: var(--farmer-primary);
+    font-weight: bold;
+}
+
+/* =========================================
+   Community & Forums Section Styling
+   ========================================= */
+
+.community-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.community-card {
+    background: var(--farmer-white);
+    border: 1px solid var(--farmer-border);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: var(--farmer-shadow);
+}
+
+.community-card h3 {
+    font-size: 1.25rem;
+    color: var(--farmer-text);
+    margin: 0 0 1.5rem 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--farmer-bg);
+}
+
+.group-item,
+.thread {
+    background: var(--farmer-bg);
+    border-radius: 1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: all 0.2s;
+}
+
+.group-item:hover,
+.thread:hover {
+    background: #fff;
+    border-color: var(--farmer-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.group-name,
+.thread-title {
+    font-weight: 600;
+    color: var(--farmer-text);
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.group-meta,
+.thread-meta {
+    font-size: 0.85rem;
+    color: var(--farmer-text-muted);
+    display: flex;
+    gap: 1rem;
+}
+
+.thread {
+    display: block;
+}
+
+.thread-title {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+}
+
+/* Responsive Update for All Sections */
+@media (max-width: 768px) {
+
+    .pest-grid,
+    .irrigation-grid,
+    .training-grid,
+    .community-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .soil-card,
+    .pest-card,
+    .irrigation-card,
+    .training-card,
+    .community-card {
+        padding: 1.5rem;
+    }
+}

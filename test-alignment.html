@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar Alignment Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="farmer.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            padding-top: 50px;
+            background: #f0fdf4;
+        }
+
+        /* Debug outlines */
+        .debug .nav-container {
+            outline: 1px solid red;
+        }
+
+        .debug .nav-menu {
+            outline: 1px solid blue;
+        }
+
+        .debug .nav-item {
+            outline: 1px solid green;
+        }
+
+        .debug .nav-link {
+            outline: 1px solid orange;
+        }
+    </style>
+</head>
+
+<body class="farmer-dashboard debug">
+    <nav class="navbar dashboard-nav">
+        <div class="container nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpg" alt="Logo" class="logo-img" style="height: 48px;">
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-home"></i> Home</a></li>
+                <li class="nav-item"><a href="#" class="nav-link"><i class="fas fa-money-bill-wave"></i> Schemes</a>
+                </li>
+                <li class="nav-item dropdown-lang">
+                    <button class="lang-btn" id="langBtn" style="display: inline-flex !important;">
+                        <i class="fas fa-globe"></i> English <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <!-- Test with anchor too -->
+                    <!-- <a href="#" class="nav-link lang-btn">...</a> -->
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <span class="user-avatar farmer-bg"
+                            style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #22c55e; color: white;">
+                            <i class="fas fa-user"></i>
+                        </span>
+                        <span>Account</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <div style="text-align: center; margin-top: 2rem;">
+        <p>Check horizontal and vertical alignment of navbar items.</p>
+    </div>
+</body>
+
+</html>

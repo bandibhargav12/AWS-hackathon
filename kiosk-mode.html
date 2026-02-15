@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JansAarthi | Live Impact Command Center</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="glass-ui.css">
+    <style>
+        :root {
+            --bg-deep: #0f172a;
+            --accent-emerald: #10b981;
+            --accent-saffron: #ff9933;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 153, 51, 0.1) 0%, transparent 40%),
+                #f8fafc;
+            font-family: var(--font-posh);
+            color: #1e293b;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .kiosk-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: var(--space-4);
+            gap: var(--space-4);
+        }
+
+        .kiosk-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) var(--space-4);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-saffron);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        .main-stage {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: var(--space-4);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-4);
+        }
+
+        .impact-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .impact-card i {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: var(--transition-bounce);
+        }
+
+        .impact-card:hover i {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .live-ticker {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        .ticker-item {
+            padding: var(--space-2);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-emerald);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-emerald);
+        }
+
+        .bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-3) var(--space-4);
+            background: var(--bg-deep);
+            color: white;
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-posh-deep);
+        }
+
+        .pulse-live {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--accent-emerald);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 0.75rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="kiosk-wrapper">
+        <nav class="kiosk-nav glass-card" style="padding: 1rem 2rem;">
+            <div class="logo-box">
+                <div class="logo-icon"><i class="fas fa-wheat-awn"></i></div>
+                <div>
+                    <div style="font-weight: 900; font-size: 1.5rem; letter-spacing: -0.02em;">JANSAARTHI</div>
+                    <div style="font-size: 0.7rem; color: #64748b; font-weight: 600;">LIVE IMPACT COMMAND CENTER</div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <button class="badge-premium badge-cobalt"
+                    style="border: none; cursor: pointer; padding: 10px 20px;">English</button>
+                <button class="badge-premium badge-emerald"
+                    style="border: none; cursor: pointer; padding: 10px 20px;">हिन्दी</button>
+                <button class="badge-premium badge-saffron"
+                    style="border: none; cursor: pointer; padding: 10px 20px;">తెలుగు</button>
+            </div>
+        </nav>
+
+        <main class="main-stage">
+            <div class="service-grid">
+                <div class="glass-card impact-card animate-entrance stagger-1">
+                    <i class="fas fa-user-graduate"></i>
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Education Aid</h3>
+                        <p style="font-size: 0.9rem; color: #64748b;">Instant Scholarship Match</p>
+                    </div>
+                </div>
+                <div class="glass-card impact-card animate-entrance stagger-2">
+                    <i class="fas fa-leaf"></i>
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Farmer Support</h3>
+                        <p style="font-size: 0.9rem; color: #64748b;">Subsidy & Crop Insurance</p>
+                    </div>
+                </div>
+                <div class="glass-card impact-card animate-entrance stagger-3">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Welfare Portal</h3>
+                        <p style="font-size: 0.9rem; color: #64748b;">Direct Benefit Transfer</p>
+                    </div>
+                </div>
+                <div class="glass-card impact-card animate-entrance stagger-4">
+                    <i class="fas fa-rocket"></i>
+                    <div>
+                        <h3 style="margin-bottom: 5px;">Skills & Jobs</h3>
+                        <p style="font-size: 0.9rem; color: #64748b;">Career Training Tracks</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="glass-card live-ticker animate-entrance" style="padding: 2rem;">
+                <div class="pulse-live" style="margin-bottom: 2rem;">
+                    <div class="status-dot pulse"></div> Live Network Impact
+                </div>
+
+                <div id="tickerFeed">
+                    <div class="ticker-item">
+                        <span class="badge-premium badge-cobalt" style="transform: scale(0.8);">NEW</span>
+                        <span><strong>Priya S.</strong> matched with <em>PM Scholarship</em></span>
+                    </div>
+                    <div class="ticker-item">
+                        <span class="badge-premium badge-emerald" style="transform: scale(0.8);">VERIFIED</span>
+                        <span><strong>Rajesh V.</strong> verified via <em>Blockchain</em></span>
+                    </div>
+                    <div class="ticker-item">
+                        <span class="badge-premium badge-saffron" style="transform: scale(0.8);">AID</span>
+                        <span><strong>₹5,000</strong> disbursed to <em>District 4</em></span>
+                    </div>
+                </div>
+
+                <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid rgba(0,0,0,0.05);">
+                    <div style="font-size: 2.5rem; font-weight: 900; color: #1e293b;">42,891</div>
+                    <div style="font-size: 0.75rem; color: #64748b; font-weight: 700; text-transform: uppercase;">Total
+                        Lives Impacted</div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="bottom-bar">
+            <div style="display: flex; align-items: center; gap: 20px;">
+                <i class="fas fa-fingerprint" style="font-size: 1.5rem; color: var(--accent-saffron);"></i>
+                <span style="font-weight: 400; color: #94a3b8;">Place your <strong>identity card</strong> or use
+                    <strong>biometric scan</strong> to begin.</span>
+            </div>
+            <div style="display: flex; gap: 30px; font-size: 0.8rem; font-weight: 700; color: #94a3b8;">
+                <span>STATION ID: JS-DEL-04</span>
+                <span>LAT: 28.6139° N</span>
+                <span>LON: 77.2090° E</span>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
